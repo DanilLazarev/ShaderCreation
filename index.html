@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Shader Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" id="tc" content="#121216">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shader Lab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#f4f4f6;--pn:#fff;--pnr:255,255,255;--tx:#1b1b1f;--mu:#6b6b76;--ac:#6d4aff;--bd:#d9d9e0;--er:#c62828;--ok:#2e7d32;color-scheme:light;box-sizing:border-box;--hh:46px;--op:.8;--ph:60dvh}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+header,#cv,#ph{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:800px){#fp{display:none}}
+header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;gap:6px;align-items:center;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px;background:rgba(var(--pnr),.88);border-bottom:1px solid var(--bd);overflow-x:auto;white-space:nowrap}
+header>*{flex:none}header b{margin-right:4px}small,.mu{color:var(--mu)}
+select,input,button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+#pn{position:fixed;z-index:5;display:flex;flex-direction:column;background:rgba(var(--pnr),var(--op));border:1px solid var(--bd);text-shadow:0 1px 2px rgba(var(--pnr),.9);padding-bottom:env(safe-area-inset-bottom,0px)}
+#pn.hid{display:none}
+@media(min-width:801px){#pn{top:calc(var(--hh) + env(safe-area-inset-top,0px));left:0;bottom:0;width:min(620px,48vw);border-width:0 1px 0 0}#hz{display:none}}
+@media(max-width:800px){#pn{left:0;right:0;bottom:0;height:var(--ph);border-width:1px 0 0;border-radius:14px 14px 0 0}header b{display:none}}
+#ph{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--bd);flex:none;overflow-x:auto;white-space:nowrap}
+#ph>*{flex:none}#ph label.op{flex-direction:row;align-items:center;gap:6px;margin-left:auto}#ph input[type=range]{width:90px;padding:0}
+.tc{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.tc[hidden]{display:none}
+#pn textarea{flex:1;min-height:110px;height:auto;resize:none;background:transparent}
+#pn fieldset,#pn #log{background:transparent}
+#pn #log{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;cursor:pointer;padding:6px 10px}
+#pn #log.open{white-space:pre-wrap;overflow:auto;max-height:40dvh;text-overflow:clip}
+#mm{position:fixed;z-index:8;min-width:220px;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:2px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-shadow:none}
+#mm[hidden]{display:none}
+#pn #mm button{text-align:left;min-height:42px;background:transparent;border:0;border-radius:6px}
+#pn #mm button:hover,#pn #mm button:focus-visible{background:var(--bg)}
+#pn #mm button.p{background:transparent;color:var(--tx)}
+#sm{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 48px);z-index:3;max-width:92%;padding:6px 12px;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:8px;pointer-events:none;text-shadow:none}
+#sm:empty,#wn:empty{display:none}
+#pn .tb select{min-height:40px}#mn{min-width:44px;min-height:40px}
+.li{display:none}
+@media(max-width:800px){#ph .lt{display:none}#ph .li{display:inline}}
+#ph [role=tab]{background:transparent;border-color:transparent;border-radius:6px 6px 0 0}
+#ph [role=tab][aria-selected=true]{font-weight:600;box-shadow:inset 0 -3px 0 var(--ac)}
+#cv:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+@media(max-width:800px){
+ header .tx,header .ex,#tm{display:none}
+ header button,#pn button,#pn select,#pn input:not([type=range]):not([type=file]):not([type=checkbox]){min-height:44px}
+ header button{min-width:44px}
+ small,label,#pn #log,summary{font-size:14px}
+}
+#pn select,#pn input,#pn button{background:rgba(var(--pnr),.55)}#pn button.p,#ph button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+summary{cursor:pointer;color:var(--mu)}
+textarea{width:100%;height:46vh;min-height:260px;font:13px/1.45 ui-monospace,Consolas,monospace;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;resize:vertical;tab-size:2;white-space:pre}
+#log{background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:22vh;overflow:auto}
+#log.ok{color:var(--ok)}#log.er{color:var(--er)}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:#000;touch-action:none;display:block}
+fieldset{border:1px solid var(--bd);border-radius:8px;background:var(--pn);display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu)}label input,label select{width:84px}
+progress{width:100%}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}button:disabled{opacity:.45;cursor:default}
+dialog{width:min(780px,94vw);max-height:88vh;padding:0;border:1px solid var(--bd);border-radius:12px;background:var(--pn);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.hd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.bd{padding:4px 16px 16px}.bd h3{margin:18px 0 6px}.bd p{margin:6px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
+td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 4px;border-radius:4px}
+.sn{position:relative;margin:8px 0}.sn pre{margin:0;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;overflow-x:auto;font:12px/1.45 ui-monospace,Consolas,monospace}
+.sn button{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 8px}
+</style></head><body>
+<canvas id="cv"></canvas>
+<header>
+<b>Shader Lab</b>
+<button id="tg" aria-label="Скрыть панель"><span class="ic">▾</span><span class="sh"> Скрыть</span><span class="ex"> панель</span></button>
+<button id="pl" aria-label="Пауза"><span class="ic">⏸</span><span class="tx"> Пауза</span></button><button id="rs" aria-label="Сброс камеры и времени"><span class="ic">⟲</span><span class="tx"> Сброс</span></button>
+<span id="tm" class="mu"></span><span id="fp" class="mu"></span>
+<button id="fs" title="На весь экран" aria-label="На весь экран" hidden>⛶</button>
+<button id="hb" title="Памятка по переменным и текстурам" style="margin-left:auto">Памятка</button>
+<button id="th" title="Тема оформления" aria-label="Тема: авто"><span class="ic">◐</span><span class="tx"> Тема: авто</span></button>
+</header>
+<div id="pn">
+<div id="ph">
+<div role="tablist" aria-label="Разделы панели" style="display:contents"><button role="tab" id="tb-code" data-t="code" aria-selected="true" aria-controls="t-code">Код</button><button role="tab" id="tb-tex" data-t="tex" aria-selected="false" tabindex="-1" aria-controls="t-tex">Текстуры</button><button role="tab" id="tb-rnd" data-t="rnd" aria-selected="false" tabindex="-1" aria-controls="t-rnd">Рендер</button></div>
+<label class="op" title="Прозрачность окна"><span class="lt">Прозрачность</span><span class="li" aria-hidden="true">◐</span><input id="opc" type="range" min="0" max="0.7" step="0.05" value="0.2" aria-label="Прозрачность окна"></label>
+<button id="hz" title="Высота окна">⇕</button><button id="hs" title="Скрыть окно с кодом">▾</button>
+</div>
+<div id="mm" role="menu" hidden>
+<button id="sv" role="menuitem" class="p">Сохранить…</button>
+<button id="rm" role="menuitem">Удалить</button>
+<button id="dw" role="menuitem">Скачать файл</button>
+<button id="op" role="menuitem">Открыть файл</button>
+<button id="sg" role="menuitem">Показать итоговый GLSL</button>
+<button id="qb" role="menuitem">Качество превью: авто</button>
+<button id="ins" role="menuitem" hidden>Установить приложение</button>
+</div>
+<small id="sm" role="status" aria-live="polite"></small>
+<div class="tc" id="t-code" role="tabpanel" aria-labelledby="tb-code">
+<div class="tb"><select id="lang" aria-label="Язык шейдера"><option value="glsl">GLSL</option><option value="hlsl">HLSL</option></select>
+<select id="lib" aria-label="Библиотека примеров" title="Библиотека примеров" style="flex:1;min-width:0"></select>
+<button id="mn" aria-haspopup="menu" aria-expanded="false" aria-label="Меню: сохранить, открыть, скачать" title="Сохранить, открыть, скачать…">⋯</button></div>
+<input id="of" type="file" accept=".glsl,.hlsl,.frag,.fx,.txt,text/plain" hidden>
+<small id="wn" style="color:var(--er)"></small>
+<textarea id="ed" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Код шейдера" title="Tab — отступ. Esc, затем Tab (или Shift+Tab) — выйти из редактора."></textarea>
+<div id="log" class="ok" role="status" aria-live="polite" tabindex="0" title="Нажмите, чтобы развернуть или свернуть"></div>
+</div>
+<div class="tc" id="t-tex" role="tabpanel" aria-labelledby="tb-tex" hidden>
+<fieldset><legend>Текстуры (iChannel0, iChannel1)</legend>
+<label>iChannel0<select id="t0"><option value="bricks">Кирпич</option><option value="checker">Шахматка</option><option value="noise">Шум RGBA</option><option value="none">Нет</option><option value="file">Свой файл…</option></select></label>
+<label>iChannel1<select id="t1"><option value="bricks">Кирпич</option><option value="checker">Шахматка</option><option value="noise">Шум RGBA</option><option value="none">Нет</option><option value="file">Свой файл…</option></select></label>
+<input id="tf" type="file" accept="image/*" hidden>
+<small>В GLSL: texture(iChannel0, uv). В HLSL: tex2D(iChannel0, uv). Текстуры повторяются (REPEAT) и используют mipmap.</small>
+</fieldset>
+</div>
+<div class="tc" id="t-rnd" role="tabpanel" aria-labelledby="tb-rnd" hidden>
+<fieldset><legend>Рендер в секвенцию изображений</legend>
+<label>Ширина<input id="W" type="number" value="1280" min="16" max="4096"></label>
+<label>Высота<input id="H" type="number" value="720" min="16" max="4096"></label>
+<label>FPS<input id="F" type="number" value="30" min="1" max="120"></label>
+<label>Секунды<input id="D" type="number" value="3" min="0.1" step="0.1"></label>
+<label>Формат<select id="FM"><option>png</option><option>jpeg</option></select></label>
+<label style="flex-direction:row;align-items:center;gap:6px;width:100%"><input id="fm" type="checkbox" style="width:auto;min-height:0"> Превью в пропорциях кадра</label>
+<button id="rn" class="p">Рендер в ZIP</button><button id="cn" hidden>Отмена</button>
+<progress id="pg" value="0" max="1" hidden></progress><small id="st" role="status" aria-live="polite"></small>
+<small id="est" role="status" aria-live="polite" style="width:100%"></small>
+<small>В рендер уходит текущий ракурс камеры и выбранные текстуры.</small>
+</fieldset>
+</div>
+</div>
+<dialog id="hp"><div class="hd"><b>Памятка: переменные и текстуры</b><button id="hx">Закрыть ✕</button></div><div class="bd">
+<h3>Управление</h3>
+<p>Шейдер компилируется сам через полсекунды после правки (Ctrl+Enter — сразу). Строка состояния под редактором показывает результат компиляции, нажмите на неё, чтобы развернуть полный текст ошибок.</p>
+<p>Вращение сцены: тяните мышью или пальцем по изображению. Зум: колесо мыши или щипок. «Сброс» возвращает камеру. Ползунок «Прозрачность» меняет прозрачность окна с кодом, ⇕ меняет его высоту, а «Скрыть код» открывает изображение целиком.</p>
+<p>Меню «⋯» рядом со списком примеров: сохранить шейдер в «Мои шейдеры», удалить, скачать или открыть файл, показать итоговый GLSL после трансляции.</p>
+<p>GLSL: <code>void mainImage(out vec4 o, in vec2 p)</code> (стиль Shadertoy). HLSL: <code>float4 mainImage(float2 p)</code>, код транслируется в GLSL ES 3.0. Для 3D доступны <code>iCam</code>, <code>camPos(d)</code>, <code>camMat(ro)</code>.</p>
+<p>Клавиатура: в редакторе Tab вставляет отступ, а Esc и затем Tab (или Shift+Tab) выводит фокус из редактора. На изображении (фокус клавишей Tab): стрелки вращают камеру, «+» и «−» меняют масштаб, «0» сбрасывает камеру.</p>
+<p>Качество превью (меню «⋯»): «авто» подбирает разрешение по частоте кадров, а при слабой видеокарте можно выбрать 75, 50 или 25 %. Флажок «Превью в пропорциях кадра» на вкладке «Рендер» показывает сцену в тех же пропорциях, что и итоговые кадры. Большие рендеры скачиваются несколькими ZIP-частями, чтобы не переполнять память.</p>
+<h3>Точка входа</h3>
+<div class="tw"><table><tr><th></th><th>GLSL</th><th>HLSL</th></tr>
+<tr><td>Функция</td><td><code>void mainImage(out vec4 o, in vec2 p)</code></td><td><code>float4 mainImage(float2 p) : SV_Target</code></td></tr>
+<tr><td>Начало координат пикселя</td><td>снизу слева</td><td>сверху слева (ось Y вниз)</td></tr>
+<tr><td>Результат</td><td>записать цвет в <code>o</code></td><td><code>return float4(...)</code></td></tr></table></div>
+<h3>Переменные (доступны в обоих режимах)</h3>
+<div class="tw"><table><tr><th>Имя</th><th>GLSL</th><th>HLSL</th><th>Описание</th></tr>
+<tr><td><code>iResolution</code></td><td>vec3</td><td>float3</td><td>размер холста в пикселях (xy), z = 1</td></tr>
+<tr><td><code>iTime</code></td><td>float</td><td>float</td><td>время в секундах (в рендере = кадр / FPS)</td></tr>
+<tr><td><code>iFrame</code></td><td>int</td><td>int</td><td>номер кадра</td></tr>
+<tr><td><code>iMouse</code></td><td>vec4</td><td>float4</td><td>xy — последняя позиция мыши/пальца при перетаскивании (пиксели, Y вверх и в HLSL тоже), zw — точка нажатия</td></tr>
+<tr><td><code>iChannel0</code>, <code>iChannel1</code></td><td>sampler2D</td><td>sampler2D</td><td>текстуры из блока «Текстуры» под превью</td></tr>
+<tr><td><code>iCam</code></td><td>vec3</td><td>float3</td><td>камера: x — поворот, y — наклон, z — зум</td></tr>
+<tr><td><code>camPos(d)</code></td><td>vec3</td><td>float3</td><td>позиция камеры на орбите на расстоянии d: <code>vec3 ro = camPos(4.0);</code></td></tr>
+<tr><td><code>camMat(ro)</code></td><td>mat3</td><td>float3x3</td><td>базис камеры, смотрящей в центр: <code>rd = camMat(ro) * normalize(vec3(uv, 1.5));</code> В HLSL-режиме умножайте оператором <code>*</code>, а не <code>mul</code>.</td></tr>
+<tr><td><code>gl_FragCoord</code></td><td>vec4</td><td>—</td><td>только GLSL; обычно хватает параметра <code>p</code></td></tr></table></div>
+<h3>Текстуры: GLSL</h3>
+<p>Выберите картинку для <code>iChannel0/1</code> под превью (кирпич, шахматка, шум или свой файл). Текстуры повторяются (REPEAT), фильтруются билинейно, есть mipmap. <code>uv = (0,0)</code> — левый нижний угол картинки.</p>
+<div class="tw"><table><tr><th>Вызов</th><th>Что делает</th></tr>
+<tr><td><code>texture(iChannel0, uv)</code></td><td>vec4 RGBA, uv в диапазоне 0..1 (вне диапазона — повтор)</td></tr>
+<tr><td><code>textureLod(iChannel0, uv, 2.0)</code></td><td>выборка с явным уровнем mip (размытие)</td></tr>
+<tr><td><code>texelFetch(iChannel0, ivec2(p), 0)</code></td><td>точный пиксель без фильтрации</td></tr>
+<tr><td><code>textureSize(iChannel0, 0)</code></td><td>ivec2 размер картинки: <code>vec2(textureSize(iChannel0, 0))</code></td></tr></table></div>
+<div class="sn"><pre>vec2 uv = p / iResolution.xy;
+vec4 tex = texture(iChannel0, uv);
+o = vec4(tex.rgb, 1.0);</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// тайлинг и прокрутка
+vec3 c = texture(iChannel0, uv*3.0 + vec2(iTime*0.1, 0.0)).rgb;</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// центр экрана = (0,0), картинка по центру без растяжения по ширине
+vec2 q = (p - 0.5*iResolution.xy) / iResolution.y;
+vec4 tex = texture(iChannel0, q + 0.5);</pre><button class="ins">Вставить в редактор</button></div>
+<h3>Текстуры: HLSL</h3>
+<div class="tw"><table><tr><th>Вызов</th><th>Что делает</th></tr>
+<tr><td><code>tex2D(iChannel0, uv)</code></td><td>float4 RGBA. <code>uv = (0,0)</code> — левый верхний угол, картинка не окажется перевёрнутой</td></tr>
+<tr><td><code>textureLod</code>, <code>texelFetch</code>, <code>textureSize</code></td><td>GLSL-функции работают как есть, но без переворота Y</td></tr>
+<tr><td><code>Texture2D</code>, <code>SamplerState</code>, <code>.Sample()</code>, <code>tex2Dlod</code></td><td>не поддерживаются, используйте <code>tex2D</code></td></tr></table></div>
+<div class="sn"><pre>float2 uv = fragCoord / iResolution.xy;
+float4 tex = tex2D(iChannel0, uv);
+return float4(tex.rgb, 1.0);</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// искажение картинки волнами
+uv += 0.02 * float2(sin(uv.y * 20.0 + iTime * 2.0), cos(uv.x * 20.0 + iTime * 2.0));</pre><button class="ins">Вставить в редактор</button></div>
+<h3>HLSL → GLSL: что заменяется автоматически</h3>
+<div class="tw"><table><tr><th>HLSL</th><th>GLSL</th></tr>
+<tr><td><code>float2/3/4</code>, <code>int2/3/4</code>, <code>uint2/3/4</code>, <code>bool2/3/4</code>, <code>half</code></td><td><code>vec2/3/4</code>, <code>ivec</code>, <code>uvec</code>, <code>bvec</code>, <code>float</code></td></tr>
+<tr><td><code>float2x2</code>, <code>float3x3</code>, <code>float4x4</code></td><td><code>mat2</code>, <code>mat3</code>, <code>mat4</code></td></tr>
+<tr><td><code>mul(a, b)</code></td><td><code>(b) * (a)</code></td></tr>
+<tr><td><code>lerp</code>, <code>frac</code>, <code>atan2</code>, <code>rsqrt</code></td><td><code>mix</code>, <code>fract</code>, <code>atan</code>, <code>inversesqrt</code></td></tr>
+<tr><td><code>ddx</code>, <code>ddy</code></td><td><code>dFdx</code>, <code>dFdy</code></td></tr>
+<tr><td><code>saturate</code>, <code>fmod</code>, <code>rcp</code></td><td>вспомогательные функции для float и vec2–vec4 (saturate, fmod)</td></tr>
+<tr><td><code>static</code>, <code>[unroll]</code>, <code>: SV_Target</code></td><td>удаляются</td></tr>
+<tr><td><code>tex2D(s, uv)</code></td><td><code>texture(s, vec2(uv.x, 1.0 - uv.y))</code></td></tr></table></div>
+<p><b>Ограничения.</b> Целые числа в float-выражениях пишите с точкой (<code>1.0</code>, не <code>1</code>). <code>float2x2(a,b,c,d)</code> заполняется по столбцам, как в GLSL. Не поддерживаются <code>cbuffer</code>, <code>sincos</code>, структуры с семантиками и компьютные шейдеры.</p>
+</div></dialog>
+<dialog id="ad" style="width:min(420px,92vw)"><div class="bd" style="padding:16px"><p id="am"></p><input id="ai" style="width:100%" hidden><p><small id="ah"></small></p>
+<div class="tb" style="justify-content:flex-end"><button id="ac">Отмена</button><button id="ao" class="p">OK</button></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s),ed=$('#ed'),logEl=$('#log');
+function setLog(t,c){logEl.classList.remove('ok','er');if(c)logEl.classList.add(c);logEl.textContent=t}
+function setBtn(b,parts,label){b.textContent='';parts.forEach(([c,t])=>{const e=document.createElement('span');e.className=c;e.textContent=t;b.append(e)});if(label)b.setAttribute('aria-label',label)}
+const LIB=[
+{n:'Градиент UV (привет, шейдер)',l:'glsl',c:`// fragCoord (p) — пиксель, iResolution — размер, iTime — время
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = p / iResolution.xy;
+  o = vec4(uv, 0.5 + 0.5*sin(iTime), 1.0);
+}`},
+{n:'Круг (SDF)',l:'glsl',c:`// SDF — расстояние со знаком до фигуры
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = (p - 0.5*iResolution.xy) / iResolution.y;
+  float d = length(uv - 0.2*vec2(cos(iTime), sin(iTime))) - 0.25;
+  vec3 c = mix(vec3(1.0,0.6,0.2), vec3(0.1,0.2,0.5), smoothstep(0.0, 0.01, d));
+  o = vec4(c, 1.0);
+}`},
+{n:'Плазма',l:'glsl',c:`// Сумма синусов + палитра через sin
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = p / iResolution.xy * 8.0;
+  float v = sin(uv.x + iTime) + sin(uv.y + iTime*1.3)
+          + sin((uv.x + uv.y)*0.7 + iTime) + sin(length(uv - 4.0)*1.5 - iTime);
+  o = vec4(0.5 + 0.5*sin(vec3(v, v + 2.0, v + 4.0)), 1.0);
+}`},
+{n:'Вращающаяся шахматка',l:'glsl',c:`// Матрица поворота 2D и mod/floor
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = (p - 0.5*iResolution.xy) / iResolution.y;
+  float a = iTime*0.3;
+  uv = mat2(cos(a), -sin(a), sin(a), cos(a)) * uv * (4.0 + 2.0*sin(iTime));
+  float k = mod(floor(uv.x) + floor(uv.y), 2.0);
+  o = vec4(vec3(mix(0.1, 0.9, k)), 1.0);
+}`},
+{n:'Множество Мандельброта',l:'glsl',c:`// Итерации комплексных чисел, зум по времени
+void mainImage(out vec4 o, in vec2 p){
+  float zoom = exp(-3.0*(0.5 + 0.5*sin(iTime*0.3)));
+  vec2 c = (p - 0.5*iResolution.xy) / iResolution.y * 2.5 * zoom + vec2(-0.745, 0.115);
+  vec2 z = vec2(0.0); float i = 0.0;
+  for(int n = 0; n < 200; n++){
+    z = vec2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + c;
+    if(dot(z,z) > 16.0) break;
+    i++;
+  }
+  o = vec4(0.5 + 0.5*cos(3.0 + i*0.08 + vec3(0.0, 0.6, 1.0)), 1.0);
+}`},
+{n:'Raymarching: сфера со светом',l:'glsl',c:`// Sphere tracing: идём лучом на расстояние до ближайшей поверхности
+vec3 C(){ return vec3(sin(iTime), 0.0, 0.0); }
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = vec3(0.0, 0.0, -3.0), rd = normalize(vec3(uv, 1.5));
+  float t = 0.0;
+  for(int i = 0; i < 64; i++){
+    float d = length(ro + rd*t - C()) - 1.0;
+    t += d;
+    if(d < 0.001 || t > 10.0) break;
+  }
+  vec3 c = vec3(0.05);
+  if(t < 10.0){
+    vec3 n = normalize(ro + rd*t - C());
+    c = vec3(0.9, 0.5, 0.3) * (0.2 + max(dot(n, normalize(vec3(1.0, 1.0, -1.0))), 0.0));
+  }
+  o = vec4(pow(c, vec3(0.4545)), 1.0);
+}`},
+{n:'Шум и fBm',l:'glsl',c:`// Value noise + несколько октав (fractal Brownian motion)
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
+  return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y);
+}
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = p / iResolution.y * 4.0; float v = 0.0, a = 0.5;
+  for(int i = 0; i < 5; i++){ v += a*n(uv + iTime*0.3); uv *= 2.0; a *= 0.5; }
+  o = vec4(v*1.3, v*v*1.5, v*0.6 + 0.2, 1.0);
+}`},
+{n:'Градиент UV (HLSL)',l:'hlsl',c:`// HLSL-режим: float4 mainImage(float2 fragCoord), начало координат сверху слева
+float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = fragCoord / iResolution.xy;
+    return float4(uv, 0.5 + 0.5 * sin(iTime), 1.0);
+}`},
+{n:'Плазма (HLSL: lerp, frac, saturate)',l:'hlsl',c:`float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = fragCoord / iResolution.xy * 8.0;
+    float v = sin(uv.x + iTime) + sin(uv.y * 1.3 + iTime) + sin(length(uv - 4.0) * 1.5 - iTime);
+    float3 c = 0.5 + 0.5 * sin(float3(v, v + 2.0, v + 4.0));
+    return float4(lerp(c, c.zxy, saturate(frac(iTime * 0.2))), 1.0);
+}`},
+{n:'Шахматка (HLSL: mul, fmod)',l:'hlsl',c:`float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float a = iTime * 0.5, s = sin(a), c = cos(a);
+    float2x2 R = float2x2(c, -s, s, c);
+    uv = mul(uv, R) * 4.0;
+    float k = fmod(floor(uv.x) + floor(uv.y), 2.0);
+    return float4(float3(k, k, k) * 0.8 + 0.1, 1.0);
+}`},
+{n:'Raymarching (HLSL)',l:'hlsl',c:`float3 center() { return float3(sin(iTime), 0.0, 0.0); }
+
+float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float3 ro = float3(0.0, 0.0, -3.0);
+    float3 rd = normalize(float3(uv, 1.5));
+    float t = 0.0;
+    for (int i = 0; i < 64; i++)
+    {
+        float d = length(ro + rd * t - center()) - 1.0;
+        t += d;
+        if (d < 0.001 || t > 10.0) break;
+    }
+    float3 col = float3(0.05, 0.05, 0.05);
+    if (t < 10.0)
+    {
+        float3 n = normalize(ro + rd * t - center());
+        col = float3(0.3, 0.5, 0.9) * (0.2 + saturate(dot(n, normalize(float3(1.0, -1.0, -1.0)))));
+    }
+    return float4(pow(col, float3(0.4545, 0.4545, 0.4545)), 1.0);
+}`}];
+const NZ=`float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f*f*(3.0 - 2.0*f);
+  return mix(mix(h(i), h(i + vec2(1,0)), f.x), mix(h(i + vec2(0,1)), h(i + vec2(1,1)), f.x), f.y);
+}
+float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i = 0; i < 5; i++){ v += a*n(p); p *= 2.0; a *= 0.5; } return v; }
+`;
+LIB.push(
+{n:'VFX 3D: Алмаз (преломление + дисперсия)',l:'glsl',c:`// Кристалл (тяните мышью/пальцем — вращение): SDF октаэдра. Луч преломляется на входе, несколько раз
+// отражается внутри (полное внутреннее отражение) и выходит наружу.
+// Дисперсия: для R, G, B берём чуть разный показатель преломления.
+// Тяжёлый шейдер: на слабых телефонах уменьшите разрешение превью.
+mat2 R(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float map(vec3 p){
+  p = abs(p);
+  return (p.x + p.y + p.z - 1.2) * 0.57735027;   // октаэдр
+}
+vec3 nrm(vec3 p){
+  vec2 e = vec2(0.001, 0.0);
+  return normalize(vec3(map(p+e.xyy) - map(p-e.xyy), map(p+e.yxy) - map(p-e.yxy), map(p+e.yyx) - map(p-e.yyx)));
+}
+vec3 env(vec3 d){   // процедурное окружение вместо кубмапы
+  vec3 c = mix(vec3(0.03, 0.04, 0.09), vec3(0.6, 0.75, 1.0), pow(d.y*0.5 + 0.5, 2.0));
+  c += vec3(1.0, 0.9, 0.7) * pow(max(dot(d, normalize(vec3(1.0, 1.0, -0.5))), 0.0), 64.0) * 3.0;
+  c += pow(abs(sin(d.x*6.0 + d.z*4.0)), 30.0) * 0.8;   // «софтбоксы»
+  return c;
+}
+vec3 shade(vec3 ro, vec3 rd, float ior){
+  float t = 0.0;
+  for(int i = 0; i < 80; i++){ float dd = map(ro + rd*t); t += dd; if(dd < 0.001 || t > 8.0) break; }
+  if(t > 8.0) return env(rd);
+  vec3 p = ro + rd*t, n = nrm(p);
+  float F = 0.04 + 0.9*pow(1.0 - max(dot(-rd, n), 0.0), 5.0);   // Френель (Шлик)
+  vec3 d = refract(rd, n, 1.0/ior), q = p - n*0.02, col = vec3(0.0);
+  for(int k = 0; k < 5; k++){
+    float tt = 0.0;
+    for(int i = 0; i < 40; i++){ float h = -map(q + d*tt); tt += max(h, 0.005); if(h < 0.001) break; }
+    q += d*tt;
+    vec3 nn = -nrm(q), r = refract(d, nn, ior);
+    if(dot(r, r) > 0.0){ col = env(r); break; }     // вышли наружу
+    d = reflect(d, nn); q += nn*0.02; col = env(d)*0.3;   // TIR
+  }
+  return mix(col, env(reflect(rd, n)), F);
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(4.0), rd = camMat(ro) * normalize(vec3(uv, 1.8));
+  vec3 c = vec3(shade(ro, rd, 2.34).r, shade(ro, rd, 2.42).g, shade(ro, rd, 2.52).b);
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);   // тон-маппинг + гамма
+}`},
+{n:'VFX: Бензиновая плёнка (thin-film)',l:'glsl',c:`// Интерференция в тонкой плёнке: цвет зависит от толщины и угла взгляда.
+// Фаза = 2·n·d·cos(θ)/λ, считаем отдельно для R, G, B (λ в нанометрах).
+`+NZ+`vec3 film(float d, float c){
+  return 0.5 - 0.5*cos(6.2831853 * 2.0*1.33*d*c / vec3(650.0, 510.0, 475.0));
+}
+void mainImage(out vec4 o, in vec2 p){
+  vec2 uv = (p - 0.5*iResolution.xy) / iResolution.y, q = uv*3.0;
+  vec2 w = vec2(fbm(q + iTime*0.1), fbm(q + 5.0 - iTime*0.12));   // domain warping
+  float th = 200.0 + 500.0*fbm(q + w*1.5);                           // толщина, нм
+  float cosT = clamp(0.55 + 0.35*(1.0 - length(uv)) + 0.2*(w.x - 0.5), 0.0, 1.0);
+  float cover = smoothstep(0.25, 0.6, fbm(q*0.7 + 9.0));             // где есть плёнка
+  vec3 base = vec3(0.03, 0.03, 0.04);
+  vec3 c = mix(base, film(th, cosT)*0.9 + 0.05, cover);
+  c += vec3(0.5) * pow(max(1.0 - length(uv - vec2(-0.3, 0.25)), 0.0), 8.0) * 0.3;
+  o = vec4(pow(c, vec3(0.4545)), 1.0);
+}`},
+{n:'VFX: Растворение (dissolve) со свечением края',l:'glsl',c:`// Классика геймдева: порог по шуму. Где шум < порога — пиксель «растворён»
+// (в движке это discard / clip), у самой границы — эмиссия (HDR-цвет для bloom).
+`+NZ+`void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  float prog = 0.5 + 0.5*sin(iTime*0.8);          // 0..1 — прогресс эффекта
+  vec3 c = vec3(0.03, 0.03, 0.05);
+  float r2 = dot(uv, uv), R = 0.35;
+  if(r2 < R*R){
+    vec3 n = vec3(uv, sqrt(R*R - r2)) / R;         // нормаль сферы
+    float k = fbm(uv*7.0 + 3.0) - (1.1*prog - 0.05);
+    if(k > 0.0){
+      c = vec3(0.3, 0.5, 0.9) * (0.15 + max(dot(n, normalize(vec3(-0.5, 0.7, 0.6))), 0.0));
+      c += vec3(3.0, 0.9, 0.15) * (1.0 - smoothstep(0.0, 0.12, k));   // светящийся край
+    }
+  }
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX: Энергетический щит (hex + fresnel + импульс)',l:'glsl',c:`// Щит: сферическая нормаль, стереографическая проекция для гекс-сетки,
+// fresnel по краю, бегущий импульс и мерцание отдельных ячеек.
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float hexE(vec2 g){ g = abs(g); return 0.5 - max(g.x, dot(g, vec2(0.5, 0.866))); }  // расстояние до края ячейки
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 c = mix(vec3(0.01, 0.01, 0.03), vec3(0.03, 0.05, 0.1), f.y/iResolution.y);
+  float r2 = dot(uv, uv), R = 0.42;
+  if(r2 < R*R){
+    vec3 n = vec3(uv, sqrt(R*R - r2)) / R;
+    vec2 q = n.xy / (1.0 + n.z) * 5.0;
+    vec2 r = vec2(1.0, 1.7320508), hf = r*0.5;
+    vec2 a = mod(q, r) - hf, b = mod(q - hf, r) - hf;
+    vec2 g = dot(a, a) < dot(b, b) ? a : b;
+    float rnd = h(floor((q - g)*10.0));
+    float line = 1.0 - smoothstep(0.0, 0.06, hexE(g));
+    float fres = pow(1.0 - n.z, 3.0);
+    float pulse = 1.0 - smoothstep(0.0, 0.35, abs(fract(iTime*0.35)*2.4 - 1.2 - n.y));
+    float flick = 0.5 + 0.5*sin(iTime*2.0 + rnd*6.28);
+    c += vec3(0.1, 0.7, 1.0) * (line*(0.4 + 2.0*pulse) + fres*1.2 + 0.15*flick*rnd);
+  }
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX: Голограмма (scanlines, glitch, fresnel)',l:'glsl',c:`// Голограмма: raymarching тора, fresnel, бегущие линии, мерцание,
+// горизонтальный глитч — сдвиг строк по хешу от времени.
+mat2 R(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+float h1(float x){ return fract(sin(x*127.1)*43758.5453); }
+float map(vec3 p){
+  p.xz *= R(iTime*0.6);
+  return length(vec2(length(p.xz) - 0.7, p.y)) - 0.28;
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  uv.x += step(0.985, h1(floor(uv.y*30.0) + floor(iTime*6.0)*17.0)) * 0.05;   // глитч
+  vec3 ro = camPos(3.0), rd = camMat(ro) * normalize(vec3(uv, 1.6));
+  float t = 0.0; bool hit = false;
+  for(int i = 0; i < 64; i++){ float d = map(ro + rd*t); if(d < 0.001){ hit = true; break; } t += d; if(t > 8.0) break; }
+  vec3 c = vec3(0.0, 0.02, 0.04);
+  if(hit){
+    vec3 p = ro + rd*t; vec2 e = vec2(0.001, 0.0);
+    vec3 n = normalize(vec3(map(p+e.xyy) - map(p-e.xyy), map(p+e.yxy) - map(p-e.yxy), map(p+e.yyx) - map(p-e.yyx)));
+    float fr = pow(1.0 - max(dot(n, -rd), 0.0), 2.5);
+    float scan = 0.5 + 0.5*sin(p.y*60.0 - iTime*6.0);
+    float flick = 0.85 + 0.15*sin(iTime*40.0)*sin(iTime*7.0);
+    c += vec3(0.1, 0.8, 1.0) * (0.25 + fr*1.5) * (0.6 + 0.4*scan) * flick;
+  }
+  c *= 0.85 + 0.15*sin(f.y*1.5);   // строчная развёртка экрана
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX: Огонь (domain warping)',l:'glsl',c:`// Пламя: fbm со смещением вверх по времени, маска-конус и цветовая рампа.
+`+NZ+`void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = f / iResolution.xy;
+  uv.x = (uv.x - 0.5) * iResolution.x / iResolution.y;
+  vec2 q = vec2(uv.x*3.0, uv.y*2.0 - iTime*1.2);
+  float nz = fbm(q + fbm(q*2.0 + iTime*0.5)*0.8);
+  float v = nz*1.3 - (uv.y*1.6 + abs(uv.x)*2.5) + 0.55;   // >0 — внутри пламени
+  vec3 c = vec3(0.02, 0.01, 0.01);
+  c += vec3(1.5, 0.5, 0.1) * smoothstep(0.0, 0.4, v);
+  c += vec3(1.0, 0.9, 0.4) * smoothstep(0.3, 0.8, v);
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX: Ударная волна (screen-space distortion)',l:'glsl',c:`// Пост-эффект: кольцо смещает UV фона (в движке — чтение scene color
+// со сдвигом) и добавляет подсветку.
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  float t = fract(iTime*0.5), d = length(uv);
+  float ring = (1.0 - smoothstep(0.0, 0.1, abs(d - t*0.8))) * (1.0 - t);
+  vec2 s = (uv - normalize(uv + 1e-5)*ring*0.08) * 8.0;     // искажённые координаты
+  float k = mod(floor(s.x) + floor(s.y), 2.0);
+  vec3 c = mix(vec3(0.1, 0.12, 0.2), vec3(0.6, 0.7, 0.9), k) + vec3(0.9, 0.7, 0.3)*ring*0.6;
+  o = vec4(c, 1.0);
+}`},
+{n:'VFX: Огонь (HLSL)',l:'hlsl',c:`// В HLSL fragCoord.y растёт вниз, поэтому y переворачиваем сами
+float h(float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+float n(float2 p)
+{
+    float2 i = floor(p), f = frac(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return lerp(lerp(h(i), h(i + float2(1.0, 0.0)), f.x), lerp(h(i + float2(0.0, 1.0)), h(i + float2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(float2 p)
+{
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 5; i++) { v += a * n(p); p *= 2.0; a *= 0.5; }
+    return v;
+}
+float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = fragCoord / iResolution.xy;
+    uv.y = 1.0 - uv.y;
+    uv.x = (uv.x - 0.5) * iResolution.x / iResolution.y;
+    float2 q = float2(uv.x * 3.0, uv.y * 2.0 - iTime * 1.2);
+    float nz = fbm(q + fbm(q * 2.0 + iTime * 0.5) * 0.8);
+    float v = nz * 1.3 - (uv.y * 1.6 + abs(uv.x) * 2.5) + 0.55;
+    float3 c = float3(0.02, 0.01, 0.01);
+    c += float3(1.5, 0.5, 0.1) * smoothstep(0.0, 0.4, v);
+    c += float3(1.0, 0.9, 0.4) * smoothstep(0.3, 0.8, v);
+    return float4(pow(c / (1.0 + c), float3(0.4545, 0.4545, 0.4545)), 1.0);
+}`},
+{n:'VFX: Ударная волна (HLSL)',l:'hlsl',c:`float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = (fragCoord - 0.5 * iResolution.xy) / iResolution.y;
+    float t = frac(iTime * 0.5), d = length(uv);
+    float ring = (1.0 - smoothstep(0.0, 0.1, abs(d - t * 0.8))) * (1.0 - t);
+    float2 s = (uv - normalize(uv + 0.00001) * ring * 0.08) * 8.0;
+    float k = fmod(floor(s.x) + floor(s.y) + 64.0, 2.0);
+    float3 c = lerp(float3(0.1, 0.12, 0.2), float3(0.6, 0.7, 0.9), k) + float3(0.9, 0.7, 0.3) * ring * 0.6;
+    return float4(c, 1.0);
+}`}
+);
+LIB.push(
+{n:'Текстуры 3D: triplanar-проекция (iChannel0)',l:'glsl',c:`// Текстура на 3D-объекте без UV (вращайте мышью/пальцем): проецируем по трём осям и смешиваем по нормали.
+// Выберите текстуру для iChannel0 под превью (кирпич, шахматка, шум или свой файл).
+float map(vec3 p){
+  float s = length(p) - 0.95;
+  float b = length(max(abs(p) - vec3(0.6), 0.0)) - 0.15;
+  return mix(s, b, 0.5 + 0.5*sin(iTime));     // морфинг сфера <-> скруглённый куб
+}
+vec3 tri(vec3 p, vec3 n){
+  vec3 w = pow(abs(n), vec3(4.0)); w /= w.x + w.y + w.z;
+  return texture(iChannel0, p.yz*0.5).rgb*w.x + texture(iChannel0, p.zx*0.5).rgb*w.y + texture(iChannel0, p.xy*0.5).rgb*w.z;
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(3.8), rd = camMat(ro) * normalize(vec3(uv, 1.6));
+  float t = 0.0;
+  for(int i = 0; i < 80; i++){ float d = map(ro + rd*t); t += d; if(d < 0.001 || t > 10.0) break; }
+  vec3 c = mix(vec3(0.05, 0.06, 0.1), vec3(0.2, 0.25, 0.4), f.y/iResolution.y);
+  if(t < 10.0){
+    vec3 p = ro + rd*t; vec2 e = vec2(0.001, 0.0);
+    vec3 n = normalize(vec3(map(p+e.xyy) - map(p-e.xyy), map(p+e.yxy) - map(p-e.yxy), map(p+e.yyx) - map(p-e.yyx)));
+    vec3 l = normalize(vec3(0.6, 0.8, -0.5));
+    float sp = pow(max(dot(reflect(rd, n), l), 0.0), 32.0);
+    c = tri(p, n) * (0.2 + max(dot(n, l), 0.0)) + sp*0.4;
+  }
+  o = vec4(pow(c, vec3(0.4545)), 1.0);
+}`},
+{n:'Текстуры: волны на картинке (HLSL, tex2D)',l:'hlsl',c:`// tex2D(iChannel0, uv): выберите свою картинку для iChannel0.
+// iChannel1 используется как маска затемнения (шум).
+float4 mainImage(float2 fragCoord) : SV_Target
+{
+    float2 uv = fragCoord / iResolution.xy;
+    uv += 0.02 * float2(sin(uv.y * 20.0 + iTime * 2.0), cos(uv.x * 20.0 + iTime * 2.0));
+    float4 c = tex2D(iChannel0, uv);
+    float m = tex2D(iChannel1, uv * 3.0 + iTime * 0.05).r;
+    return float4(c.rgb * (0.7 + 0.3 * m), 1.0);
+}`}
+);
+const N3=`float h3(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x + p.y + p.z)); }
+float n3(vec3 x){
+  vec3 i = floor(x), f = fract(x); f = f*f*(3.0 - 2.0*f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbm3(vec3 p){ float v = 0.0, a = 0.5; for(int i = 0; i < 4; i++){ v += a*n3(p); p = p*2.02 + vec3(1.7, 9.2, 3.1); a *= 0.5; } return v; }
+`;
+LIB.push(
+{n:'VFX 3D: Вода с каустикой (преломление, Френель)',l:'glsl',c:`// Вода: поверхность — сумма синусов, луч преломляется (закон Снеллиуса), на дне плитка.
+// Каустика приближена кривизной волны: выпуклый участок фокусирует свет, вогнутый рассеивает.
+// Вращайте камеру мышью/пальцем.
+float hgt(vec2 p){
+  float t = iTime;
+  return 0.04*sin(p.x*3.0 + t*1.6 + sin(p.y*2.0 + t)) + 0.03*sin(p.y*4.0 - t*1.9 + p.x*1.5) + 0.02*sin((p.x + p.y)*7.0 + t*2.7);
+}
+vec3 wn(vec2 p){
+  vec2 e = vec2(0.01, 0.0);
+  return normalize(vec3(hgt(p - e.xy) - hgt(p + e.xy), 0.02, hgt(p - e.yx) - hgt(p + e.yx)));
+}
+vec3 sky(vec3 d){
+  vec3 c = mix(vec3(0.7, 0.8, 0.95), vec3(0.25, 0.45, 0.8), clamp(d.y, 0.0, 1.0));
+  return c + vec3(1.0, 0.9, 0.7) * pow(max(dot(d, normalize(vec3(0.5, 0.6, 0.3))), 0.0), 200.0) * 4.0;
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(3.0); ro.y = max(ro.y, 0.25);
+  vec3 rd = camMat(ro) * normalize(vec3(uv, 1.5));
+  vec3 c;
+  if(rd.y >= 0.0) c = sky(rd);
+  else {
+    float t = -ro.y / rd.y;
+    vec3 p = ro + rd*t, n = wn(p.xz);
+    float F = 0.02 + 0.98*pow(1.0 - max(dot(-rd, n), 0.0), 5.0);   // Френель
+    vec3 rf = reflect(rd, n);
+    vec3 refl = sky(vec3(rf.x, abs(rf.y), rf.z));
+    vec3 rr = refract(rd, n, 1.0/1.33);
+    float tf = (-1.5 - p.y) / rr.y;                                  // путь до дна
+    vec3 q = p + rr*tf;
+    vec2 g = q.xz*1.5;
+    float tile = mod(floor(g.x) + floor(g.y), 2.0);
+    vec3 fl = mix(vec3(0.1, 0.3, 0.35), vec3(0.75, 0.85, 0.85), tile*0.8);
+    vec2 sp = q.xz + vec2(0.4, 0.25), e = vec2(0.03, 0.0);
+    float lap = (hgt(sp + e.xy) + hgt(sp - e.xy) + hgt(sp + e.yx) + hgt(sp - e.yx) - 4.0*hgt(sp)) / (e.x*e.x);
+    float caus = 0.25 + 0.35*pow(clamp(1.0 - 0.3*lap, 0.0, 2.0), 3.0);
+    vec3 under = fl*caus*exp(-vec3(0.5, 0.15, 0.1)*tf*1.2) + vec3(0.0, 0.1, 0.15);   // поглощение света водой
+    c = mix(under, refl, F);
+  }
+  o = vec4(pow(c, vec3(0.4545)), 1.0);
+}`},
+{n:'VFX 3D: Toon-шейдинг с контуром',l:'glsl',c:`// Toon / cel shading: ступенчатый свет, цветные тени, блик-«пятно», rim light.
+// Контур: если луч не попал в объект, но прошёл очень близко — рисуем линию.
+// Вращайте мышью/пальцем.
+float smin(float a, float b, float k){ float h = clamp(0.5 + 0.5*(b - a)/k, 0.0, 1.0); return mix(b, a, h) - k*h*(1.0 - h); }
+float map(vec3 p){
+  float a = length(p) - 0.8;
+  float b = length(p - vec3(sin(iTime*1.3)*1.1, cos(iTime*0.9)*0.5, cos(iTime*1.3)*0.4)) - 0.35;
+  return smin(a, b, 0.4);
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(4.0), rd = camMat(ro) * normalize(vec3(uv, 1.6));
+  vec3 L = normalize(vec3(0.6, 0.8, 0.5));
+  vec2 g = fract(f/12.0) - 0.5;      // полутоновые точки на фоне
+  vec3 c = mix(vec3(0.95, 0.88, 0.75), vec3(0.85, 0.7, 0.55), (1.0 - smoothstep(0.26, 0.3, length(g))) * (f.y/iResolution.y));
+  float t = 0.0, dmin = 1e3; bool hit = false;
+  for(int i = 0; i < 80; i++){
+    float d = map(ro + rd*t);
+    dmin = min(dmin, d/(t + 0.5));
+    if(d < 0.001){ hit = true; break; }
+    t += d; if(t > 12.0) break;
+  }
+  if(hit){
+    vec3 p = ro + rd*t; vec2 e = vec2(0.001, 0.0);
+    vec3 n = normalize(vec3(map(p+e.xyy) - map(p-e.xyy), map(p+e.yxy) - map(p-e.yxy), map(p+e.yyx) - map(p-e.yyx)));
+    float ndl = dot(n, L), ndv = max(dot(n, -rd), 0.0);
+    float lit = 0.5*smoothstep(-0.05, 0.0, ndl) + 0.5*smoothstep(0.45, 0.5, ndl);   // 3 ступени света
+    vec3 base = vec3(0.95, 0.45, 0.3);
+    c = mix(base*vec3(0.35, 0.25, 0.55), base, lit);                                 // цветная тень
+    c = mix(c, vec3(1.0), smoothstep(0.96, 0.97, dot(n, normalize(L - rd))));        // блик
+    c += vec3(1.0, 0.8, 0.6) * smoothstep(0.55, 0.6, 1.0 - ndv) * smoothstep(0.0, 0.3, ndl) * 0.4;   // rim
+    c *= smoothstep(0.1, 0.2, ndv);                                                  // тёмный край
+  } else c = mix(c, vec3(0.08, 0.04, 0.1), 1.0 - smoothstep(0.008, 0.014, dmin));    // контур
+  o = vec4(c, 1.0);
+}`},
+{n:'VFX 3D: Лава (Вороной + fbm, свечение трещин)',l:'glsl',c:`// Лава: ячейки Вороного — плиты застывшей корки, трещины между ними светятся.
+// fbm смещает плиты и добавляет детали, у горизонта — дымка. Вращайте мышью/пальцем.
+`+NZ+`vec2 voro(vec2 p){
+  vec2 i = floor(p), f = fract(p); float d1 = 8.0, d2 = 8.0;
+  for(int y = -1; y <= 1; y++) for(int x = -1; x <= 1; x++){
+    vec2 g = vec2(float(x), float(y));
+    vec2 r = vec2(h(i + g), h(i + g + 17.3));
+    r = 0.5 + 0.5*sin(iTime*0.3 + 6.2831853*r);
+    float d = length(g + r - f);
+    if(d < d1){ d2 = d1; d1 = d; } else if(d < d2) d2 = d;
+  }
+  return vec2(d1, d2);
+}
+vec3 lava(vec2 p){
+  p += vec2(iTime*0.05, 0.0) + 0.3*vec2(fbm(p + iTime*0.05), fbm(p + 7.0));
+  vec2 v = voro(p*1.5);
+  float crack = 1.0 - smoothstep(0.0, 0.2, v.y - v.x);
+  float crust = 0.5 + fbm(p*5.0);
+  vec3 hot = mix(vec3(0.9, 0.15, 0.0), vec3(1.0, 0.85, 0.3), crack*crack);
+  vec3 c = vec3(0.05, 0.035, 0.03)*crust;
+  c += vec3(0.35, 0.06, 0.0) * (1.0 - crack) * fbm(p*3.0 + iTime*0.2) * 0.5;   // тёплый отсвет корки
+  return mix(c, hot*2.5, crack);
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(3.0); ro.y = max(ro.y, 0.3);
+  vec3 rd = camMat(ro) * normalize(vec3(uv, 1.5));
+  vec3 c = mix(vec3(0.25, 0.06, 0.02), vec3(0.02, 0.01, 0.02), clamp(rd.y*2.0, 0.0, 1.0));
+  if(rd.y < 0.0){
+    float t = -ro.y / rd.y;
+    c = mix(lava((ro + rd*t).xz), c, 1.0 - exp(-t*0.12));
+  }
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX 3D: Дым + объёмный свет (god rays)',l:'glsl',c:`// Объёмный свет: ray marching сквозь 3D-дым (fbm), свет прожектора сверху — конус.
+// Накапливаем рассеянный свет и считаем пропускание (закон Бера). Вращайте мышью/пальцем.
+// N — число шагов: уменьшите на слабом GPU.
+`+N3+`#define N 48
+const vec3 LP = vec3(0.0, 3.0, 0.0);
+float smoke(vec3 p){
+  float d = fbm3(p*0.9 + vec3(0.0, -iTime*0.2, 0.0)) - 0.4;
+  return clamp(d*2.5, 0.0, 1.0) * (1.0 - smoothstep(-0.5, 2.5, p.y)) * (1.0 - smoothstep(2.0, 4.5, length(p.xz)));
+}
+float spot(vec3 p){
+  vec3 lv = p - LP; float dist = length(lv);
+  return smoothstep(0.6, 0.9, dot(lv/dist, vec3(0.0, -1.0, 0.0))) / (1.0 + 0.12*dist*dist);
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(5.0); ro.y = max(ro.y, -0.8);
+  vec3 rd = camMat(ro) * normalize(vec3(uv, 1.5));
+  float tmax = 9.0;
+  vec3 bg = vec3(0.01, 0.012, 0.02);
+  if(rd.y < 0.0){
+    tmax = min(tmax, (-1.0 - ro.y)/rd.y);
+    bg += vec3(1.0, 0.85, 0.6) * spot(ro + rd*tmax) * 0.8;     // пятно света на полу
+  }
+  float dt = (tmax - 0.5)/float(N);
+  float t = 0.5 + dt*fract(sin(dot(f, vec2(12.9898, 78.233)))*43758.5453);   // джиттер против полос
+  vec3 acc = vec3(0.0); float T = 1.0;
+  for(int i = 0; i < N; i++){
+    vec3 p = ro + rd*t;
+    float d = smoke(p);
+    if(d > 0.005){
+      acc += T * d * dt * spot(p) * vec3(1.0, 0.85, 0.6) * 6.0;
+      T *= exp(-d*dt);
+    }
+    t += dt;
+  }
+  vec3 c = bg*T + acc;
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`},
+{n:'VFX 3D: Volumetric clouds / дымовая граната (как в CS2)',l:'glsl',c:`// Объёмное облако: расширяется как дым гранаты (8 с цикл), потом рассеивается.
+// Beer–Lambert (затухание), shadow march к свету, фаза Хеньи–Гринштейна (свет «просвечивает»).
+// Вращайте мышью/пальцем. N — число шагов: уменьшите на слабом GPU.
+`+N3+`#define N 40
+float dens(vec3 p, bool full){
+  float T = mod(iTime, 8.0);
+  float R = 1.5*(1.0 - exp(-T*1.8));
+  float fade = 1.0 - smoothstep(5.5, 8.0, T);
+  float base = clamp((R - length(p*vec3(1.0, 1.25, 1.0))) / (R*0.6 + 0.001), 0.0, 1.0);
+  vec3 q = p*1.8 + vec3(0.0, -iTime*0.15, 0.0);
+  float f;
+  if(full) f = fbm3(q); else f = n3(q)*0.65 + n3(q*2.0)*0.35;
+  return clamp(base*1.4 - (1.0 - f)*0.55, 0.0, 1.0) * fade;
+}
+vec2 sph(vec3 ro, vec3 rd, float r){
+  float b = dot(ro, rd), c = dot(ro, ro) - r*r, h = b*b - c;
+  if(h < 0.0) return vec2(-1.0);
+  h = sqrt(h); return vec2(-b - h, -b + h);
+}
+void mainImage(out vec4 o, in vec2 f){
+  vec2 uv = (f - 0.5*iResolution.xy) / iResolution.y;
+  vec3 ro = camPos(5.0); ro.y = max(ro.y, -0.8);
+  vec3 rd = camMat(ro) * normalize(vec3(uv, 1.5));
+  vec3 L = normalize(vec3(0.6, 0.8, 0.3));
+  vec3 bg; float tf = 1e3;
+  if(rd.y < 0.0){
+    tf = (-1.2 - ro.y)/rd.y;
+    vec3 q = ro + rd*tf;
+    float ck = mod(floor(q.x) + floor(q.z), 2.0);
+    bg = mix(vec3(0.25, 0.27, 0.3), vec3(0.4, 0.42, 0.45), ck) * exp(-tf*0.05);
+  } else bg = mix(vec3(0.6, 0.7, 0.85), vec3(0.3, 0.5, 0.8), rd.y);
+  vec3 S = vec3(0.0); float T = 1.0;
+  vec2 b = sph(ro, rd, 1.8);
+  float t0 = max(b.x, 0.0), t1 = min(b.y, tf);
+  if(b.y > 0.0 && t1 > t0){
+    float dt = (t1 - t0)/float(N);
+    float t = t0 + dt*fract(sin(dot(f, vec2(12.9898, 78.233)))*43758.5453);
+    float g = 0.35, cs = dot(rd, L);
+    float ph = (1.0 - g*g) / pow(1.0 + g*g - 2.0*g*cs, 1.5);   // Хеньи–Гринштейн
+    for(int i = 0; i < N; i++){
+      if(t > t1) break;
+      vec3 p = ro + rd*t;
+      float d = dens(p, true);
+      if(d > 0.01){
+        float tl = 0.0;
+        for(int j = 1; j <= 4; j++) tl += dens(p + L*float(j)*0.25, false);
+        float sh = exp(-tl*0.9);
+        vec3 amb = mix(vec3(0.25, 0.3, 0.4), vec3(0.55, 0.6, 0.7), clamp(p.y*0.4 + 0.5, 0.0, 1.0));
+        vec3 li = vec3(1.0, 0.95, 0.85)*1.6*sh*ph + amb*0.8;
+        float a = exp(-d*3.0*dt);
+        S += T*(1.0 - a)*0.92*li; T *= a;
+        if(T < 0.02) break;
+      }
+      t += dt;
+    }
+  }
+  vec3 c = bg*T + S;
+  o = vec4(pow(c/(1.0 + c), vec3(0.4545)), 1.0);
+}`}
+);
+// библиотека
+for(const l of['glsl','hlsl']){const g=document.createElement('optgroup');g.label=l.toUpperCase();LIB.forEach((x,i)=>{if(x.l==l)g.append(new Option(x.n,i))});$('#lib').append(g)}
+const lastLib={glsl:LIB.findIndex(x=>x.l=='glsl'),hlsl:LIB.findIndex(x=>x.l=='hlsl')};
+// хранилище: «Мои шейдеры» + автосохранение черновика по каждому языку
+let LS=false;try{localStorage.setItem('_t','1');localStorage.removeItem('_t');LS=true}catch(e){}
+const mem={};
+const S={get(k,d){try{const r=LS?localStorage.getItem(k):mem[k];const v=r==null?null:JSON.parse(r);return v==null?d:v}catch(e){return d}},
+ set(k,v){try{const r=JSON.stringify(v);if(LS)localStorage.setItem(k,r);else mem[k]=r;return LS}catch(e){return false}}};
+// своё окно вопроса: prompt()/confirm() блокируются во встроенных просмотрщиках
+function ask(msg,def,hint){return new Promise(res=>{const d=$('#ad'),i=$('#ai');$('#am').textContent=msg;i.hidden=def==null;i.value=def||'';
+ const sh=()=>{$('#ah').textContent=hint?hint(i.value.trim()):''};sh();i.oninput=sh;
+ const done=v=>{d.onclose=null;d.close();res(v)};
+ $('#ao').onclick=()=>done(def==null?true:i.value.trim());$('#ac').onclick=()=>done(null);
+ d.onclose=()=>res(null);i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#ao').click()}};
+ d.showModal();if(def!=null){i.focus();i.select()}})}
+let mine=S.get('shaders',[]),curLang='glsl';if(!Array.isArray(mine))mine=[];
+mine=mine.filter(m=>m&&typeof m.id=='string'&&typeof m.name=='string'&&typeof m.code=='string'&&(m.lang=='glsl'||m.lang=='hlsl'));
+const dr=S.get('drafts',{});const drafts=dr&&typeof dr=='object'&&!Array.isArray(dr)?dr:{};
+function note(m,ms){const el=$('#sm');el.textContent=m;clearTimeout(note.t);note.t=setTimeout(()=>el.textContent='',ms||2500)}
+function saveDraft(){drafts[curLang]=ed.value;S.set('drafts',drafts);S.set('last',{lang:curLang,lib:$('#lib').value})}
+function upd(){$('#rm').disabled=!String($('#lib').value).startsWith('u:')}
+function fillMine(){const old=$('#mg');if(old)old.remove();if(!mine.length)return;
+ const g=document.createElement('optgroup');g.id='mg';g.label='Мои шейдеры';
+ mine.forEach(m=>g.append(new Option(m.name+' ('+m.lang.toUpperCase()+')','u:'+m.id)));$('#lib').prepend(g)}
+function setLang(l){curLang=l;$('#lang').value=l}
+function loadEx(i){const x=LIB[i];lastLib[x.l]=i;setLang(x.l);$('#lib').value=i;ed.value=x.c;t=0;fr=0;compile()}
+$('#lib').onchange=e=>{const v=e.target.value;
+ if(v.startsWith('u:')){const m=mine.find(x=>'u:'+x.id==v);if(m){setLang(m.lang);ed.value=m.code;t=0;fr=0;compile()}}
+ else loadEx(+v)};
+$('#sv').onclick=async()=>{const o=$('#lib').selectedOptions[0],def=o?o.text.replace(/ \((GLSL|HLSL)\)$/,''):'Мой шейдер';
+ const nm=await ask('Название шейдера:',def,v=>mine.some(x=>x.name==v&&x.lang==curLang)?'Шейдер с таким названием уже есть — он будет перезаписан.':'');
+ if(!nm)return;
+ let m=mine.find(x=>x.name==nm&&x.lang==curLang);
+ if(m)m.code=ed.value;else{m={id:Date.now().toString(36),name:nm,lang:curLang,code:ed.value};mine.push(m)}
+ const ok=S.set('shaders',mine);fillMine();$('#lib').value='u:'+m.id;upd();
+ note(ok?'Сохранено ✓':LS?'Не удалось записать в память браузера. Используйте «Скачать файл»':'Сохранено только до закрытия вкладки')};
+$('#rm').onclick=async()=>{const v=$('#lib').value,m=mine.find(x=>'u:'+x.id==v);if(!m||!await ask('Удалить «'+m.name+'»?'))return;
+ mine=mine.filter(x=>x!=m);S.set('shaders',mine);fillMine();loadEx(lastLib[curLang]);note('Удалено')};
+$('#dw').onclick=()=>{const o=$('#lib').selectedOptions[0],nm=(o?o.text.replace(/ \((GLSL|HLSL)\)$/,''):'shader').replace(/[^\w\u0400-\u04FF-]+/g,'_').replace(/^_+|_+$/g,'')||'shader';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ed.value],{type:'text/plain;charset=utf-8'}));a.download=nm+(curLang=='hlsl'?'.hlsl':'.glsl');
+ document.body.append(a);a.click();a.remove();
+ if(LS)note('Файл скачан');else{ed.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ed.setSelectionRange(0,0);
+  note(ok?'Скачивание может быть заблокировано в этом окне — код скопирован в буфер обмена':'Скачивание может быть заблокировано в этом окне — скопируйте код вручную')}};
+$('#op').onclick=()=>{$('#of').value='';$('#of').click()};
+$('#of').onchange=async e=>{const f=e.target.files[0];if(!f)return;const code=await f.text();
+ const hl_=/\.(hlsl|fx)$/i.test(f.name)||(!/\.(glsl|frag)$/i.test(f.name)&&/\bfloat[234]\b|SV_Target/.test(code));
+ setLang(hl_?'hlsl':'glsl');ed.value=code;$('#lib').value='';t=0;fr=0;compile();note('Открыт: '+f.name)};
+
+const VS=`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
+const PRE=`#version 300 es
+precision highp float;precision highp int;
+uniform vec3 iResolution;uniform float iTime;uniform vec4 iMouse;uniform int iFrame;uniform sampler2D iChannel0,iChannel1;uniform vec3 iCam;out vec4 _o;
+vec3 camPos(float d){return d*iCam.z*vec3(sin(iCam.x)*cos(iCam.y),sin(iCam.y),cos(iCam.x)*cos(iCam.y));}
+mat3 camMat(vec3 ro){vec3 w=normalize(-ro),u=normalize(cross(w,vec3(0,1,0)));return mat3(u,cross(u,w),w);}`;
+const HLP=`
+float saturate(float x){return clamp(x,0.,1.);}vec2 saturate(vec2 x){return clamp(x,0.,1.);}vec3 saturate(vec3 x){return clamp(x,0.,1.);}vec4 saturate(vec4 x){return clamp(x,0.,1.);}
+float fmod(float x,float y){return x-y*trunc(x/y);}vec2 fmod(vec2 x,vec2 y){return x-y*trunc(x/y);}vec3 fmod(vec3 x,vec3 y){return x-y*trunc(x/y);}vec4 fmod(vec4 x,vec4 y){return x-y*trunc(x/y);}
+float rcp(float x){return 1./x;}
+vec4 tex2D_(sampler2D s,vec2 u){return texture(s,vec2(u.x,1.-u.y));}`;
+function mulFix(s){let r;while((r=/\bmul\s*\(/.exec(s))){let st=r.index+r[0].length,d=1,a=[],j=st,b=st;for(;j<s.length;j++){const c=s[j];if(c=='(')d++;else if(c==')'){if(!--d)break}else if(c==','&&d==1){a.push(s.slice(b,j));b=j+1}}a.push(s.slice(b,j));if(j>=s.length)throw new Error('HLSL: не закрыта скобка в вызове mul(');if(a.length!=2)throw new Error('HLSL: mul() принимает ровно два аргумента');s=s.slice(0,r.index)+'(('+a[1]+')*('+a[0]+'))'+s.slice(j+1)}return s}
+function hl(s){s=s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/\/\/.*/g,'');s=mulFix(s);
+ s=s.replace(/\bfloat([234])x([234])\b/g,(m,r,c)=>r==c?'mat'+r:'mat'+c+'x'+r).replace(/\bfloat([234])\b/g,'vec$1').replace(/\b(u?int|bool)([234])\b/g,(m,t,n)=>({int:'ivec',uint:'uvec',bool:'bvec'}[t])+n)
+  .replace(/\bhalf\b/g,'float').replace(/\bstatic\s+/g,'').replace(/\[\s*(unroll|loop|branch)[^\]]*\]/g,'')
+  .replace(/\btex2D\s*\(/g,'tex2D_(').replace(/\blerp\b/g,'mix').replace(/\bfrac\b/g,'fract').replace(/\batan2\b/g,'atan').replace(/\brsqrt\b/g,'inversesqrt').replace(/\bddx\b/g,'dFdx').replace(/\bddy\b/g,'dFdy')
+  .replace(/\s*:\s*(SV_\w+|TEXCOORD\d*|COLOR\d*|POSITION\d*|NORMAL\d*)\b/g,'').replace(/vec4\s+mainImage\s*\(\s*vec2\s+(\w+)\s*\)/,'vec4 mainImage_(vec2 $1)');
+ return s}
+function build(){const h=$('#lang').value=='hlsl';
+ return PRE+(h?HLP:'')+'\n#line 1\n'+(h?hl(ed.value):ed.value)+'\n'+(h?'void main(){_o=mainImage_(vec2(gl_FragCoord.x,iResolution.y-gl_FragCoord.y));}':'void main(){mainImage(_o,gl_FragCoord.xy);_o.a=1.;}')}
+
+function mk(cv){const gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});if(!gl)return null;let pr=null,u={};const tx=[null,null];
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return[o,gl.getShaderInfoLog(o)||'',gl.getShaderParameter(o,gl.COMPILE_STATUS)]};
+ return{reset(){pr=null;u={};tx[0]=tx[1]=null},dispose(){const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()},
+ max(){return Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_VIEWPORT_DIMS)[0])},
+ setTex(i,s){if(gl.isContextLost())return;if(!s){if(tx[i])gl.deleteTexture(tx[i]);tx[i]=null;return}
+  if(!tx[i])tx[i]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT)},
+ compile(fs){if(gl.isContextLost())return'Контекст WebGL потерян, жду восстановления…';const[v]=sh(gl.VERTEX_SHADER,VS),[f,lf,ok]=sh(gl.FRAGMENT_SHADER,fs);if(!ok)return lf||'Ошибка компиляции';
+  const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS))return gl.getProgramInfoLog(p);
+  if(pr)gl.deleteProgram(pr);pr=p;u={};for(const k of['iResolution','iTime','iMouse','iFrame','iChannel0','iChannel1','iCam'])u[k]=gl.getUniformLocation(p,k);return''},
+ draw(t,f,w,h,m,cm){if(!pr||gl.isContextLost())return;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.useProgram(pr);
+  gl.uniform3f(u.iResolution,w,h,1);gl.uniform1f(u.iTime,t);gl.uniform4fv(u.iMouse,m);gl.uniform3fv(u.iCam,cm||[0,.3,1]);gl.uniform1i(u.iFrame,f);for(let i=0;i<2;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniform1i(u['iChannel'+i],i)}gl.drawArrays(gl.TRIANGLES,0,3)}}}
+
+const cv=$('#cv'),pv=mk(cv);let t=0,fr=0,playing=true,last=performance.now(),mouse=[0,0,0,0],showG=false,tmr;
+if(!pv)setLog('WebGL2 недоступен в этом браузере.','er');
+const GLMAX=pv?Math.min(4096,pv.max()):4096,MAXF=100000;
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();setLog('Видеокарта сбросила контекст WebGL (возможно, шейдер слишком тяжёлый). Пробую восстановить…','er')});
+cv.addEventListener('webglcontextrestored',()=>{pv.reset();chan.forEach((s,i)=>s&&pv.setTex(i,s));qs=Math.min(qs,.5);compile()});
+function compile(){saveDraft();upd();if(!pv)return;let src;try{src=build()}catch(x){setLog(x.message,'er');return}
+ let e=pv.compile(src);if(e&&curLang=='hlsl')e+='\n(HLSL транслируется в GLSL: меню «⋯» → «Показать итоговый GLSL» покажет получившийся код.)';
+ setLog(e||'✓ Шейдер скомпилирован',e?'er':'ok')}
+ed.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(compile,450)};
+let tabFree=false;ed.onfocus=()=>tabFree=false;
+ed.onkeydown=e=>{
+ if(e.key=='Escape'){tabFree=true;note('Tab теперь переводит фокус дальше');return}
+ if(e.key=='Tab'&&!e.shiftKey&&!tabFree){e.preventDefault();
+  if(!(typeof document.execCommand=='function'&&document.execCommand('insertText',false,'  '))){const a=ed.selectionStart;ed.setRangeText('  ',a,ed.selectionEnd,'end');ed.dispatchEvent(new Event('input'))}return}
+ if(e.key!='Tab'&&e.key!='Shift')tabFree=false;
+ if(e.key=='Enter'&&e.ctrlKey){e.preventDefault();compile()}};
+$('#lang').onchange=e=>{drafts[curLang]=ed.value;const nl=e.target.value;curLang=nl;
+ if(drafts[nl]!=null){ed.value=drafts[nl];$('#lib').value=lastLib[nl];t=0;fr=0;compile()}else loadEx(lastLib[nl])};
+$('#sg').onclick=()=>{showG=!showG;if(showG){let g;try{g=build()}catch(x){g=x.message}setLog(g,'');logEl.classList.add('open')}else{logEl.classList.remove('open');compile()}$('#sg').textContent=showG?'К сообщениям компилятора':'Показать итоговый GLSL'};
+function plBtn(){setBtn($('#pl'),[['ic',playing?'⏸':'▶'],['tx',playing?' Пауза':' Старт']],playing?'Пауза':'Старт')}
+$('#pl').onclick=()=>{playing=!playing;plBtn()};
+$('#rs').onclick=()=>{t=0;fr=0;cam[0]=0;cam[1]=.3;cam[2]=1;auto=true};
+const cam=[0,.3,1],ptr=new Map(),cl=(v,a,b)=>Math.max(a,Math.min(b,v));let auto=true,pd=0,rs=false;
+const pdist=()=>{const a=[...ptr.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);mv(e,true);rs=false;pd=ptr.size==2?pdist():0};
+cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;if(rs){rs=false;ptr.set(e.pointerId,[e.clientX,e.clientY]);return}
+ if(ptr.size==1){auto=false;cam[0]-=(e.clientX-o[0])*.008;cam[1]=cl(cam[1]+(e.clientY-o[1])*.008,-1.4,1.4);mv(e,false)}
+ ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size==2){const d=pdist();if(pd)cam[2]=cl(cam[2]*pd/d,.4,3);pd=d}};
+cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pd=0;rs=ptr.size>0};
+cv.onwheel=e=>{e.preventDefault();cam[2]=cl(cam[2]*Math.exp(e.deltaY*.001),.4,3)};
+cv.tabIndex=0;cv.setAttribute('role','application');cv.setAttribute('aria-label','Превью шейдера. Стрелки — вращение камеры, плюс и минус — масштаб, 0 — сброс камеры');
+cv.onkeydown=e=>{const k=e.key;let ok=true;
+ if(k=='ArrowLeft')cam[0]+=.1;else if(k=='ArrowRight')cam[0]-=.1;else if(k=='ArrowUp')cam[1]=cl(cam[1]-.08,-1.4,1.4);else if(k=='ArrowDown')cam[1]=cl(cam[1]+.08,-1.4,1.4);
+ else if(k=='+'||k=='=')cam[2]=cl(cam[2]/1.1,.4,3);else if(k=='-'||k=='_')cam[2]=cl(cam[2]*1.1,.4,3);else if(k=='0'){cam[0]=0;cam[1]=.3;cam[2]=1}else ok=false;
+ if(ok){auto=false;e.preventDefault()}};
+function mv(e,d){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*cv.width,y=(1-(e.clientY-r.top)/r.height)*cv.height;mouse[0]=x;mouse[1]=y;if(d){mouse[2]=x;mouse[3]=y}}
+const QM=['auto',1,.75,.5,.25];let qi=Math.max(0,Math.min(QM.length-1,+S.get('q',0)||0)),qs=1,good=0,fc=0,ft=0;
+function qName(){return QM[qi]=='auto'?'авто':Math.round(QM[qi]*100)+'%'}
+function qLabel(){$('#qb').textContent='Качество превью: '+qName()}
+$('#qb').onclick=()=>{qi=(qi+1)%QM.length;S.set('q',qi);qs=1;good=0;qLabel();note('Качество превью: '+qName())};
+function loop(now){const raw=(now-last)/1000,dt=Math.min(raw,.1);last=now;
+ if(playing){t+=dt;fr++;if(auto)cam[0]+=dt*.4}
+ const q=QM[qi]=='auto'?qs:QM[qi],d=Math.min(devicePixelRatio||1,1.5)*q;
+ if(pv&&!busy)pv.draw(t,fr,Math.max(2,Math.round(cv.clientWidth*d)),Math.max(2,Math.round(cv.clientHeight*d)),mouse,cam);
+ $('#tm').textContent='t = '+t.toFixed(2)+' c';fc++;ft+=raw;
+ if(ft>=1){const f=fc/ft;
+  if(QM[qi]=='auto'&&ft<2&&!busy&&document.visibilityState=='visible'){
+   if(f<28){good=0;if(qs>.3)qs=Math.max(.3,qs*.8)}else if(f>=55){if(++good>=3&&qs<1){qs=Math.min(1,qs*1.1);good=0}}else good=0}
+  $('#fp').textContent=Math.round(f)+' fps'+(q<1?' · '+Math.round(q*100)+'%':'');fc=0;ft=0}
+ requestAnimationFrame(loop)}
+
+// ZIP (без сжатия)
+function zip(files){const T=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}
+ const crc=d=>{let c=-1;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);return(c^-1)>>>0};
+ const pk=(len,s)=>{const d=new DataView(new ArrayBuffer(len));for(const[o,z,v]of s)z==4?d.setUint32(o,v,true):d.setUint16(o,v,true);return new Uint8Array(d.buffer)};
+ const E=new TextEncoder(),out=[],cd=[];let off=0;
+ for(const f of files){const nm=E.encode(f.name),c=crc(f.data),n=f.data.length;
+  out.push(pk(30,[[0,4,0x04034b50],[4,2,20],[6,2,0x800],[12,2,33],[14,4,c],[18,4,n],[22,4,n],[26,2,nm.length]]),nm,f.data);
+  cd.push(pk(46,[[0,4,0x02014b50],[4,2,20],[6,2,20],[8,2,0x800],[14,2,33],[16,4,c],[20,4,n],[24,4,n],[28,2,nm.length],[42,4,off]]),nm);
+  off+=30+nm.length+n}
+ let cs=0;for(const x of cd)cs+=x.length;
+ return new Blob([...out,...cd,pk(22,[[0,4,0x06054b50],[8,2,files.length],[10,2,files.length],[12,4,cs],[16,4,off]])],{type:'application/zip'})}
+
+let cancel=false,busy=false;
+$('#cn').onclick=()=>cancel=true;
+// ядро рендера: кадры копятся в ZIP-часть, при достижении лимита часть отдаётся и память освобождается
+async function runRender(o){let files=[],bytes=0,parts=0,i=0;
+ const flush=final=>{if(!files.length)return;const single=final&&!parts;parts++;
+  o.emit(zip(files),single?'shader_frames.zip':'shader_frames_part'+String(parts).padStart(2,'0')+'.zip');files=[];bytes=0};
+ for(;i<o.n&&!o.cancelled();i++){const data=await o.frame(i);
+  files.push({name:'frame_'+String(i).padStart(5,'0')+'.'+o.ext,data});bytes+=data.length;o.progress(i+1,parts);
+  if(bytes>=o.partLimit||files.length>=60000)flush(false)}
+ const done=i>=o.n&&!o.cancelled();if(done)flush(true);return{parts,done}}
+const fmtB=b=>b>=2**30?(b/2**30).toFixed(1)+' ГБ':Math.max(1,Math.round(b/2**20))+' МБ';
+function renderParams(){const w=cl(Math.round(+$('#W').value)||1280,16,GLMAX),h=cl(Math.round(+$('#H').value)||720,16,GLMAX),fps=cl(Math.round(+$('#F').value)||30,1,120),
+ n=Math.max(1,Math.round(fps*Math.max(.1,+$('#D').value||3))),fm=$('#FM').value;return{w,h,fps,n,fm,ext:fm=='png'?'png':'jpg',bpp:fm=='png'?2:.4}}
+function estimate(){const p=renderParams(),b=p.n*p.w*p.h*p.bpp;
+ $('#est').textContent='≈ '+p.n+' кадров, около '+fmtB(b)+(p.n>MAXF?'. Слишком много кадров (максимум '+MAXF+')':'');return p}
+function applyFrame(){const on=$('#fm').checked,st=cv.style;S.set('frame',on);document.body.style.background=on?'#000':'';
+ ['left','top','width','height','transform','right','bottom'].forEach(k=>st[k]='');
+ if(!on)return;
+ const p=renderParams(),a=p.w/p.h;let w=innerWidth,h=w/a;if(h>innerHeight){h=innerHeight;w=h*a}
+ st.right=st.bottom='auto';st.left=st.top='50%';st.width=Math.round(w)+'px';st.height=Math.round(h)+'px';st.transform='translate(-50%,-50%)'}
+addEventListener('resize',applyFrame);$('#fm').onchange=applyFrame;
+['W','H','F','D','FM'].forEach(id=>$('#'+id).addEventListener('input',()=>{estimate();applyFrame()}));
+$('#FM').addEventListener('change',estimate);
+$('#rn').onclick=async()=>{
+ const p=estimate(),st=$('#st');$('#W').value=p.w;$('#H').value=p.h;$('#F').value=p.fps;
+ if(p.n>MAXF){st.textContent='Слишком много кадров: '+p.n+' (максимум '+MAXF+'). Уменьшите FPS или длительность.';return}
+ const oc=document.createElement('canvas'),r=mk(oc);
+ if(!r){st.textContent='WebGL2 недоступен';return}
+ let src;try{src=build()}catch(x){setLog(x.message,'er');logEl.classList.add('open');r.dispose();return}
+ chan.forEach((s,i)=>s&&r.setTex(i,s));
+ const e=r.compile(src);if(e){setLog(e,'er');logEl.classList.add('open');r.dispose();return}
+ const total=p.n*p.w*p.h*p.bpp;
+ if(total>2**31&&!await ask('Итоговый размер около '+fmtB(total)+'. Он будет скачан несколькими ZIP-частями. Продолжить?')){r.dispose();return}
+ cancel=false;busy=true;$('#rn').hidden=true;$('#cn').hidden=false;const pg=$('#pg');pg.hidden=false;pg.max=p.n;pg.value=0;
+ const partLimit=Math.min(256*2**20,(navigator.deviceMemory||4)*48*2**20);
+ try{const res=await runRender({n:p.n,ext:p.ext,partLimit,cancelled:()=>cancel,
+   frame:async i=>{r.draw(i/p.fps,i,p.w,p.h,[0,0,0,0],cam);const b=await new Promise(ok=>oc.toBlob(ok,'image/'+p.fm,0.95));
+    if(!b)throw new Error('не удалось закодировать кадр (не хватает памяти или слишком большой размер)');return new Uint8Array(await b.arrayBuffer())},
+   progress:(k,pt)=>{pg.value=k;st.textContent='Кадр '+k+' / '+p.n+(pt?' · скачано частей: '+pt:'')},
+   emit:(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}});
+  st.textContent=res.done?'Готово: '+p.n+' кадров'+(res.parts>1?', ZIP-частей: '+res.parts:' в ZIP'):'Отменено'+(res.parts?' (части, скачанные ранее: '+res.parts+')':'')}
+ catch(x){st.textContent='Ошибка: '+x.message}
+ busy=false;r.dispose();$('#rn').hidden=false;$('#cn').hidden=true;pg.hidden=true};
+
+function setThemeColor(){const dk=document.documentElement.dataset.theme?document.documentElement.dataset.theme=='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);$('#tc').content=dk?'#121216':'#f4f4f6'}
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',setThemeColor);
+const TH=['auto','light','dark'],TN={auto:'авто',light:'светлая',dark:'тёмная'};let ti=0;
+try{ti=Math.max(0,TH.indexOf(localStorage.getItem('theme')))}catch(e){}
+function applyTheme(){const m=TH[ti],r=document.documentElement;m=='auto'?r.removeAttribute('data-theme'):r.dataset.theme=m;setBtn($('#th'),[['ic','◐'],['tx',' Тема: '+TN[m]]],'Тема: '+TN[m]);setThemeColor();try{localStorage.setItem('theme',m)}catch(e){}}
+$('#th').onclick=()=>{ti=(ti+1)%3;applyTheme()};applyTheme();
+// приложение: полный экран, установка, офлайн
+cv.oncontextmenu=e=>e.preventDefault();
+const fsb=$('#fs'),inApp=!!(window.matchMedia&&(matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches));
+if(document.fullscreenEnabled&&!inApp)fsb.hidden=false;
+fsb.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fsb.textContent=on?'⤡':'⛶';fsb.title=on?'Выйти из полного экрана':'На весь экран';fsb.setAttribute('aria-label',fsb.title)});
+let dip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#ins').hidden=false});
+addEventListener('appinstalled',()=>{dip=null;$('#ins').hidden=true});
+$('#ins').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#ins').hidden=true};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// строка состояния: клик/Enter разворачивает полный текст
+logEl.onclick=()=>logEl.classList.toggle('open');
+logEl.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();logEl.classList.toggle('open')}};
+// меню «⋯»
+const mm=$('#mm'),mn=$('#mn');
+function closeMenu(){mm.hidden=true;mn.setAttribute('aria-expanded','false')}
+mn.onclick=e=>{e.stopPropagation();if(!mm.hidden){closeMenu();return}
+ const r=mn.getBoundingClientRect();mm.hidden=false;mm.style.top=(r.bottom+4)+'px';mm.style.right=Math.max(8,innerWidth-r.right)+'px';
+ mm.style.maxHeight=Math.max(120,innerHeight-r.bottom-12)+'px';mn.setAttribute('aria-expanded','true');const b=mm.querySelector('button:not(:disabled)');if(b)b.focus()};
+mm.addEventListener('click',e=>{if(e.target.closest('button'))closeMenu()});
+document.addEventListener('click',e=>{if(!mm.hidden&&!mm.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!mm.hidden){closeMenu();mn.focus()}});
+// панель: вкладки, скрытие, прозрачность, высота
+const pn=$('#pn'),root=document.documentElement;
+const tabs=[...document.querySelectorAll('#ph [data-t]')];
+function selTab(b,focus){tabs.forEach(x=>{const on=x==b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});
+ document.querySelectorAll('.tc').forEach(c=>c.hidden=c.id!='t-'+b.dataset.t);if(focus)b.focus()}
+tabs.forEach((b,i)=>{b.onclick=()=>selTab(b);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();selTab(tabs[(i+k+tabs.length)%tabs.length],true)}}});
+function showPanel(v){pn.classList.toggle('hid',!v);setBtn($('#tg'),[['ic',v?'▾':'▴'],['sh',v?' Скрыть':' Показать'],['ex',' панель']],v?'Скрыть панель':'Показать панель');$('#tg').classList.toggle('p',!v)}
+$('#tg').onclick=()=>showPanel(pn.classList.contains('hid'));$('#hs').onclick=()=>showPanel(false);
+function setTr(v){root.style.setProperty('--op',(1-v).toFixed(2));$('#opc').value=v;S.set('tr',v)}
+$('#opc').oninput=e=>setTr(+e.target.value);setTr(Math.min(.7,Math.max(0,+S.get('tr',0.2)||0)));
+const HZ=[40,60,88];let hzi=+S.get('hz',1);
+function setHz(i){hzi=i;root.style.setProperty('--ph',HZ[i]+'dvh');S.set('hz',i)}
+$('#hz').onclick=()=>setHz((hzi+1)%3);setHz(hzi);
+// памятка
+const hp=$('#hp');$('#hb').onclick=()=>hp.showModal();$('#hx').onclick=()=>hp.close();
+hp.onclick=e=>{if(e.target==hp)hp.close()};
+hp.querySelectorAll('.ins').forEach(b=>b.onclick=()=>{const code=b.previousElementSibling.textContent;hp.close();ed.focus();document.execCommand('insertText',false,code+'\n')});
+// текстуры
+const chan=[null,null];let slot=0;
+let cst=S.get('chans',null);if(!Array.isArray(cst)||cst.length!=2)cst=[{k:'bricks'},{k:'noise'}];
+function fileState(c,name){const m=Math.min(1,1024/Math.max(c.width,c.height)),t=document.createElement('canvas');t.width=Math.max(1,c.width*m|0);t.height=Math.max(1,c.height*m|0);
+ t.getContext('2d').drawImage(c,0,0,t.width,t.height);let u=t.toDataURL('image/png');if(u.length>1.5e6)u=t.toDataURL('image/jpeg',.85);
+ return{k:'file',name,url:u.length<=1.5e6?u:null}}
+function restoreChans(){cst.forEach((st,i)=>{const sel=$('#t'+i);
+ if(st&&st.k=='file'&&typeof st.url=='string'){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+  setChan(i,c);sel.options[4].text='Файл: '+(st.name||'картинка');sel.value='file'};im.src=st.url}
+ else{const k=st&&['bricks','checker','noise','none'].includes(st.k)?st.k:(i?'noise':'bricks');sel.value=k;setChan(i,k=='none'?null:genTex(k))}})}
+function genTex(k){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+ if(k=='checker'){for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)&1?'#e8e8e8':'#303030';x.fillRect(i*32,j*32,32,32)}}
+ else if(k=='bricks'){x.fillStyle='#9a9a9a';x.fillRect(0,0,256,256);
+  for(let r=0;r<8;r++)for(let q=0;q<4;q++){const ox=(r&1)*32;x.fillStyle='hsl('+(12+Math.random()*10)+','+(50+Math.random()*15)+'%,'+(35+Math.random()*12)+'%)';
+   x.fillRect(q*64+ox+2,r*32+2,60,28);x.fillRect(q*64+ox-254,r*32+2,60,28)}}
+ else{const d=x.createImageData(256,256);for(let i=0;i<d.data.length;i++)d.data[i]=i%4==3?255:Math.random()*256;x.putImageData(d,0,0)}
+ return c}
+function setChan(i,s){chan[i]=s;if(pv)pv.setTex(i,s)}
+['t0','t1'].forEach((id,i)=>{$('#'+id).onchange=e=>{const v=e.target.value;if(v=='file'){slot=i;$('#tf').value='';$('#tf').click()}else{setChan(i,v=='none'?null:genTex(v));cst[i]={k:v};S.set('chans',cst)}}});
+$('#tf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const bm=await createImageBitmap(f),k=Math.min(1,2048/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,bm.width*k|0);c.height=Math.max(1,bm.height*k|0);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  setChan(slot,c);$('#t'+slot).options[4].text='Файл: '+f.name;cst[slot]=fileState(c,f.name);S.set('chans',cst);if(!cst[slot].url)note('Картинка слишком велика: после перезагрузки её нужно выбрать снова',4000)}
+ catch(x){setLog('Не удалось загрузить изображение: '+x.message,'er')}};
+restoreChans();
+fillMine();
+if(!LS)$('#wn').textContent='⚠ Память браузера недоступна в этом окне: «Мои шейдеры» и автосохранение работают только до закрытия вкладки. Откройте shader-lab.html напрямую в Chrome или Edge.';
+{const L=S.get('last',null);
+ if(L&&drafts[L.lang]!=null){setLang(L.lang);ed.value=drafts[L.lang];if([...$('#lib').options].some(o=>o.value==L.lib))$('#lib').value=L.lib;compile()}
+ else loadEx(0)}
+$('#fm').checked=!!S.get('frame',false);estimate();applyFrame();qLabel();
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;auto=false;plBtn()}
+if(!S.get('seen',false)){S.set('seen',true);note('Тяните по изображению, чтобы вращать сцену. Щипок — зум.',5000)}
+requestAnimationFrame(loop);
+</script></body></html>

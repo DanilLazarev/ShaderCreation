@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "Shader Lab",
+  "short_name": "Shader Lab",
+  "description": "Редактор GLSL и HLSL шейдеров с превью в реальном времени и рендером в секвенцию изображений",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#121216",
+  "theme_color": "#121216",
+  "categories": [
+    "developer",
+    "graphics",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
