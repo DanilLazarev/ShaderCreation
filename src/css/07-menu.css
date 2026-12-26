@@ -1,0 +1,14 @@
+/* меню «⋯» и диалоги */
+#mm{position:fixed;z-index:8;width:min(360px,94vw);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px var(--shade)}
+#mm[hidden]{display:none}
+#mm .mh{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:6px 4px 0}
+#mm .mr{display:flex;gap:6px}#fsm,#fsp{min-width:44px;text-align:center}#mm select{min-height:40px}
+#mm .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mm .mg .full{grid-column:1/-1}
+#mm button{text-align:left;min-height:42px}
+#mm button:hover,#mm button:focus-visible{border-color:var(--ac)}
+#mm button.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+#mm button:disabled{opacity:.45}
+#mm label.op{display:flex;flex-direction:row;align-items:center;gap:10px;padding:4px;font-size:14px}
+#mm label.op input{flex:1;width:auto;min-width:120px;padding:0}#mm .li{display:none}
+#sm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:9;max-width:92vw;padding:6px 12px;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:8px;pointer-events:none}
+@media(max-width:800px),(pointer:coarse){#mm button,#mm select{min-height:44px}}

@@ -1,0 +1,37 @@
+#pn{position:fixed;z-index:5;display:flex;flex-direction:column;background:rgba(var(--pnr),var(--op));border:1px solid var(--bd);text-shadow:0 0 2px rgb(var(--pnr)),0 0 4px rgb(var(--pnr)),0 0 8px rgba(var(--pnr),.85);padding-bottom:env(safe-area-inset-bottom,0px)}
+#pn small,#pn label,#pn summary,#pn legend{color:var(--tx)}
+#pn.hid{display:none}
+@media(min-width:801px){#pn{top:calc(var(--hh) + env(safe-area-inset-top,0px));left:0;bottom:0;width:var(--pw,min(620px,48vw));border-width:0 1px 0 0}}
+@media(max-width:800px){#pn{left:0;right:0;bottom:0;height:var(--phx,var(--ph));border-width:1px 0 0;border-radius:14px 14px 0 0}header b{display:none}}
+
+
+.tc{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.tc[hidden]{display:none}
+#pn textarea{flex:1;min-height:110px;height:auto;resize:none;background:transparent}
+#pn fieldset,#pn #log{background:transparent}
+#pn #log{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;cursor:pointer;padding:4px 10px}
+#pn #log.open{white-space:pre-wrap;overflow:auto;max-height:40dvh;text-overflow:clip}
+
+
+
+#sm:empty,#wn:empty{display:none}
+#mn{min-width:44px}
+.li{display:none}
+
+
+#cv:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+@media(max-width:800px){
+ header .tx,header .ex{display:none}
+ header{gap:3px;padding-left:4px;padding-right:4px}header button{padding:6px 8px}
+ 
+}
+@media(max-width:800px),(pointer:coarse){
+ header button,#pn button,#pn select,#pn input:not([type=range]):not([type=file]):not([type=checkbox]),#mm button,#mm select,dialog button,dialog select,dialog input:not([type=range]):not([type=file]):not([type=checkbox]){min-height:44px}
+ header button,#mn{min-width:44px}
+ #pn .tb select{min-height:44px}
+ small,label,#pn #log,summary{font-size:14px}
+}
+@media(max-width:340px){#fs{display:none!important}}
+
+
+#pn select,#pn input,#pn button{background:rgba(var(--pnr),.55)}#pn button.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+summary{cursor:pointer;color:var(--mu)}

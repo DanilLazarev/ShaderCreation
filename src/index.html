@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Shader Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" id="tc" content="#121216">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shader Lab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@@CSS@@</style></head><body>
+<header>
+<b>Shader Lab</b>
+<button id="tg" aria-label="Скрыть панель" title="Скрыть панель"></button>
+<button id="pl" aria-label="Пауза"><span class="ic">⏸</span><span class="tx"> Пауза</span></button><button id="rs" aria-label="Сброс камеры и времени"><span class="ic">⟲</span><span class="tx"> Сброс</span></button>
+<button id="fs" title="На весь экран" aria-label="На весь экран" hidden>⛶</button>
+<button id="hb" title="Памятка по переменным и текстурам" aria-label="Памятка" style="margin-left:auto"></button>
+<button id="mn" aria-haspopup="true" aria-expanded="false" aria-label="Меню: шейдеры, текстуры, рендер, вид" title="Шейдеры, текстуры, рендер, вид…">⋯</button>
+</header>
+<canvas id="cv"></canvas>
+<div id="hud" aria-hidden="true"><span id="tm"></span><span id="fp"></span></div>
+<div id="pn" role="region" aria-label="Панель редактора">
+<div id="gr" role="separator" tabindex="0" aria-label="Изменить размер окна" aria-valuemin="10" aria-valuemax="100" aria-valuenow="50" title="Потяните, чтобы изменить размер. Двойное касание: авто."></div>
+<div class="tc" id="t-code">
+<small id="wn" style="color:var(--er)"></small>
+<div class="ew"><pre id="hl" aria-hidden="true"></pre><textarea id="ed" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Код шейдера" title="Tab — отступ. Esc, затем Tab (или Shift+Tab) — выйти из редактора."></textarea></div>
+<div id="log" class="ok" role="status" aria-live="polite" tabindex="0" title="Нажмите, чтобы развернуть или свернуть"></div>
+</div>
+</div>
+<div id="mm" role="region" aria-label="Меню" hidden>
+<div class="mh">Шейдер</div>
+<div class="mr"><select id="lang" aria-label="Язык шейдера"><option value="glsl">GLSL</option><option value="hlsl">HLSL</option></select>
+<select id="lib" aria-label="Примеры и мои шейдеры" title="Примеры и мои шейдеры" style="flex:1;min-width:0"></select></div>
+<div class="mg"><button id="sv" class="p">Сохранить…</button><button id="rm">Удалить</button><button id="dw">Скачать файл</button><button id="op">Открыть файл</button><button id="sg" class="full">Показать итоговый GLSL</button></div>
+<div class="mh">Инструменты</div>
+<div class="mg"><button id="otx">Текстуры…</button><button id="orn">Рендер в ZIP…</button><button id="obk" class="full">Резервная копия…</button></div>
+<div class="mh">Вид</div>
+<label class="op" title="Прозрачность окна"><span class="lt">Прозрачность</span><span class="li" aria-hidden="true">◐</span><input id="opc" type="range" min="0" max="0.8" step="0.05" value="0.2" aria-label="Прозрачность окна"></label>
+<small id="trh" hidden>Выше 50% читаемость кода зависит от шейдера за ним: у букв включается контур.</small>
+<div class="mr" style="align-items:center"><span id="fsl" style="flex:1;font-size:14px">Размер текста: 13</span><button id="fsm" data-keep aria-label="A−, уменьшить текст">A−</button><button id="fsp" data-keep aria-label="A+, увеличить текст">A+</button></div>
+<div class="mg"><button id="qb">Качество превью: авто</button><button id="nfb">Окно без рамок: выкл</button><button id="hdb">Время и FPS: вкл</button><button id="th" title="Тема оформления" aria-label="Тема: авто"><span class="ic">◐</span><span class="tx"> Тема: авто</span></button><button id="ins" hidden>Установить приложение</button></div>
+</div>
+<small id="sm" role="status" aria-live="polite"></small>
+<div id="upd" role="alert" hidden><span>Доступна новая версия приложения.</span><button id="updb" class="p">Обновить</button><button id="updx" aria-label="Закрыть уведомление">✕</button></div>
+<input id="of" type="file" accept=".glsl,.hlsl,.frag,.fx,.txt,text/plain" hidden>
+<dialog id="dt" class="dlg"><div class="hd"><b>Текстуры</b><button class="dx">Закрыть ✕</button></div><div class="bd">
+<fieldset><legend>Текстуры (iChannel0, iChannel1)</legend>
+<label>iChannel0<select id="t0"><option value="bricks">Кирпич</option><option value="checker">Шахматка</option><option value="noise">Шум RGBA</option><option value="none">Нет</option><option value="file">Свой файл…</option></select></label>
+<label>iChannel1<select id="t1"><option value="bricks">Кирпич</option><option value="checker">Шахматка</option><option value="noise">Шум RGBA</option><option value="none">Нет</option><option value="file">Свой файл…</option></select></label>
+<input id="tf" type="file" accept="image/*" hidden>
+<small>В GLSL: texture(iChannel0, uv). В HLSL: tex2D(iChannel0, uv). Текстуры повторяются (REPEAT) и используют mipmap.</small>
+</fieldset></div></dialog>
+<dialog id="db" class="dlg"><div class="hd"><b>Резервная копия</b><button class="dx">Закрыть ✕</button></div><div class="bd">
+<p>Сохраните все шейдеры, черновики и настройки одним файлом или восстановите их из такого файла, например на другом устройстве.</p>
+<p><small id="bkst" role="status" aria-live="polite"></small></p>
+<div class="tb"><button id="bke" class="p">Скачать копию</button><button id="bki">Восстановить из файла…</button></div>
+<input id="bkf" type="file" accept=".json,application/json" hidden></div></dialog>
+<dialog id="dr" class="dlg"><div class="hd"><b>Рендер в секвенцию изображений</b><button class="dx">Закрыть ✕</button></div><div class="bd">
+<fieldset><legend>Параметры</legend>
+<label>Ширина<input id="W" type="number" value="1280" min="16" max="4096"></label>
+<label>Высота<input id="H" type="number" value="720" min="16" max="4096"></label>
+<label>FPS<input id="F" type="number" value="30" min="1" max="120"></label>
+<label>Секунды<input id="D" type="number" value="3" min="0.1" step="0.1"></label>
+<label>Формат<select id="FM"><option>png</option><option>jpeg</option></select></label>
+<label style="flex-direction:row;align-items:center;gap:6px;width:100%"><input id="fm" type="checkbox" style="width:auto;min-height:0"> Превью в пропорциях кадра</label>
+<button id="rn" class="p">Рендер в ZIP</button><button id="cn" hidden>Отмена</button>
+<progress id="pg" value="0" max="1" hidden></progress><small id="st" role="status" aria-live="polite"></small>
+<small id="est" role="status" aria-live="polite" style="width:100%"></small>
+<small>В рендер уходит текущий ракурс камеры и выбранные текстуры.</small>
+</fieldset></div></dialog>
+<dialog id="hp"><div class="hd"><b>Памятка: переменные и текстуры</b><button id="hx">Закрыть ✕</button></div><div class="bd">
+<h3>Управление</h3>
+<p>Шейдер компилируется сам через полсекунды после правки (Ctrl+Enter — сразу). Под редактором зелёная галочка означает, что шейдер скомпилирован, а красный треугольник — ошибку (нажмите на строку, чтобы развернуть полный текст).</p>
+<p>Вращение сцены: тяните мышью или пальцем по изображению. Зум: колесо мыши или щипок. «Сброс» возвращает камеру. Прозрачность окна с кодом настраивается в меню «⋯». Размер окна меняется перетаскиванием полоски на его краю (на телефоне вверх и вниз, на компьютере вправо и влево), двойное касание возвращает автоподбор. Кнопка с глазом в шапке скрывает и показывает окно с кодом, открывая изображение целиком.</p>
+<p>Меню «⋯» в правом верхнем углу: язык шейдера, примеры и «Мои шейдеры», сохранение, скачивание и открытие файлов, итоговый GLSL после трансляции, текстуры, рендер, прозрачность окна, качество превью, окно без рамок, время и FPS, тема.</p>
+<p>GLSL: <code>void mainImage(out vec4 o, in vec2 p)</code> (стиль Shadertoy). HLSL: <code>float4 mainImage(float2 p)</code>, код транслируется в GLSL ES 3.0. Для 3D доступны <code>iCam</code>, <code>camPos(d)</code>, <code>camMat(ro)</code>.</p>
+<p>Размер текста в редакторе: щипок двумя пальцами (на компьютере Ctrl + колесо мыши) или кнопки «A−» и «A+» в меню «⋯». Прозрачность окна можно довести до 80%, при высокой прозрачности буквы получают контур для читаемости.</p>
+<p>Резервная копия (меню «⋯»): скачивает все шейдеры, черновики и настройки одним файлом JSON и восстанавливает их из такого файла. Делайте копии: браузер может очистить данные сайта при нехватке места.</p>
+<p>Клавиатура: в редакторе Tab вставляет отступ, а Esc и затем Tab (или Shift+Tab) выводит фокус из редактора. На изображении (фокус клавишей Tab): стрелки вращают камеру, «+» и «−» меняют масштаб, «0» сбрасывает камеру.</p>
+<p>Качество превью (меню «⋯»): «авто» подбирает разрешение по частоте кадров, а при слабой видеокарте можно выбрать 75, 50 или 25 %. Флажок «Превью в пропорциях кадра» в окне «Рендер» показывает сцену в тех же пропорциях, что и итоговые кадры. Большие рендеры скачиваются несколькими ZIP-частями, чтобы не переполнять память.</p>
+<h3>Точка входа</h3>
+<div class="tw"><table><tr><th>Что</th><th>GLSL</th><th>HLSL</th></tr>
+<tr><td>Функция</td><td><code>void mainImage(out vec4 o, in vec2 p)</code></td><td><code>float4 mainImage(float2 p) : SV_Target</code></td></tr>
+<tr><td>Начало координат пикселя</td><td>снизу слева</td><td>сверху слева (ось Y вниз)</td></tr>
+<tr><td>Результат</td><td>записать цвет в <code>o</code></td><td><code>return float4(...)</code></td></tr></table></div>
+<h3>Переменные (доступны в обоих режимах)</h3>
+<div class="tw"><table><tr><th>Имя</th><th>GLSL</th><th>HLSL</th><th>Описание</th></tr>
+<tr><td><code>iResolution</code></td><td>vec3</td><td>float3</td><td>размер холста в пикселях (xy), z = 1</td></tr>
+<tr><td><code>iTime</code></td><td>float</td><td>float</td><td>время в секундах (в рендере = кадр / FPS)</td></tr>
+<tr><td><code>iFrame</code></td><td>int</td><td>int</td><td>номер кадра</td></tr>
+<tr><td><code>iMouse</code></td><td>vec4</td><td>float4</td><td>xy — последняя позиция мыши/пальца при перетаскивании (пиксели, Y вверх и в HLSL тоже), zw — точка нажатия</td></tr>
+<tr><td><code>iChannel0</code>, <code>iChannel1</code></td><td>sampler2D</td><td>sampler2D</td><td>текстуры из блока «Текстуры» под превью</td></tr>
+<tr><td><code>iCam</code></td><td>vec3</td><td>float3</td><td>камера: x — поворот, y — наклон, z — зум</td></tr>
+<tr><td><code>camPos(d)</code></td><td>vec3</td><td>float3</td><td>позиция камеры на орбите на расстоянии d: <code>vec3 ro = camPos(4.0);</code></td></tr>
+<tr><td><code>camMat(ro)</code></td><td>mat3</td><td>float3x3</td><td>базис камеры, смотрящей в центр: <code>rd = camMat(ro) * normalize(vec3(uv, 1.5));</code> В HLSL-режиме умножайте оператором <code>*</code>, а не <code>mul</code>.</td></tr>
+<tr><td><code>gl_FragCoord</code></td><td>vec4</td><td>—</td><td>только GLSL; обычно хватает параметра <code>p</code></td></tr></table></div>
+<h3>Текстуры: GLSL</h3>
+<p>Выберите картинку для <code>iChannel0/1</code> под превью (кирпич, шахматка, шум или свой файл). Текстуры повторяются (REPEAT), фильтруются билинейно, есть mipmap. <code>uv = (0,0)</code> — левый нижний угол картинки.</p>
+<div class="tw"><table><tr><th>Вызов</th><th>Что делает</th></tr>
+<tr><td><code>texture(iChannel0, uv)</code></td><td>vec4 RGBA, uv в диапазоне 0..1 (вне диапазона — повтор)</td></tr>
+<tr><td><code>textureLod(iChannel0, uv, 2.0)</code></td><td>выборка с явным уровнем mip (размытие)</td></tr>
+<tr><td><code>texelFetch(iChannel0, ivec2(p), 0)</code></td><td>точный пиксель без фильтрации</td></tr>
+<tr><td><code>textureSize(iChannel0, 0)</code></td><td>ivec2 размер картинки: <code>vec2(textureSize(iChannel0, 0))</code></td></tr></table></div>
+<div class="sn"><pre>vec2 uv = p / iResolution.xy;
+vec4 tex = texture(iChannel0, uv);
+o = vec4(tex.rgb, 1.0);</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// тайлинг и прокрутка
+vec3 c = texture(iChannel0, uv*3.0 + vec2(iTime*0.1, 0.0)).rgb;</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// центр экрана = (0,0), картинка по центру без растяжения по ширине
+vec2 q = (p - 0.5*iResolution.xy) / iResolution.y;
+vec4 tex = texture(iChannel0, q + 0.5);</pre><button class="ins">Вставить в редактор</button></div>
+<h3>Текстуры: HLSL</h3>
+<div class="tw"><table><tr><th>Вызов</th><th>Что делает</th></tr>
+<tr><td><code>tex2D(iChannel0, uv)</code></td><td>float4 RGBA. <code>uv = (0,0)</code> — левый верхний угол, картинка не окажется перевёрнутой</td></tr>
+<tr><td><code>textureLod</code>, <code>texelFetch</code>, <code>textureSize</code></td><td>GLSL-функции работают как есть, но без переворота Y</td></tr>
+<tr><td><code>Texture2D</code>, <code>SamplerState</code>, <code>.Sample()</code>, <code>tex2Dlod</code></td><td>не поддерживаются, используйте <code>tex2D</code></td></tr></table></div>
+<div class="sn"><pre>float2 uv = fragCoord / iResolution.xy;
+float4 tex = tex2D(iChannel0, uv);
+return float4(tex.rgb, 1.0);</pre><button class="ins">Вставить в редактор</button></div>
+<div class="sn"><pre>// искажение картинки волнами
+uv += 0.02 * float2(sin(uv.y * 20.0 + iTime * 2.0), cos(uv.x * 20.0 + iTime * 2.0));</pre><button class="ins">Вставить в редактор</button></div>
+<h3>HLSL → GLSL: что заменяется автоматически</h3>
+<div class="tw"><table><tr><th>HLSL</th><th>GLSL</th></tr>
+<tr><td><code>float2/3/4</code>, <code>int2/3/4</code>, <code>uint2/3/4</code>, <code>bool2/3/4</code>, <code>half</code></td><td><code>vec2/3/4</code>, <code>ivec</code>, <code>uvec</code>, <code>bvec</code>, <code>float</code></td></tr>
+<tr><td><code>float2x2</code>, <code>float3x3</code>, <code>float4x4</code></td><td><code>mat2</code>, <code>mat3</code>, <code>mat4</code></td></tr>
+<tr><td><code>mul(a, b)</code></td><td><code>(b) * (a)</code></td></tr>
+<tr><td><code>lerp</code>, <code>frac</code>, <code>atan2</code>, <code>rsqrt</code></td><td><code>mix</code>, <code>fract</code>, <code>atan</code>, <code>inversesqrt</code></td></tr>
+<tr><td><code>ddx</code>, <code>ddy</code></td><td><code>dFdx</code>, <code>dFdy</code></td></tr>
+<tr><td><code>saturate</code>, <code>fmod</code>, <code>rcp</code>, <code>mad</code>, <code>log10</code>, <code>exp10</code>, <code>sincos</code>, <code>clip</code>, <code>isfinite</code></td><td>вспомогательные функции для float и vec2–vec4</td></tr>
+<tr><td><code>static</code>, <code>[unroll]</code>, <code>: SV_Target</code></td><td>удаляются</td></tr>
+<tr><td><code>tex2D(s, uv)</code></td><td><code>texture(s, vec2(uv.x, 1.0 - uv.y))</code></td></tr></table></div>
+<p><b>Ограничения.</b> Целые числа в float-выражениях пишите с точкой (<code>1.0</code>, не <code>1</code>). <code>float2x2(a,b,c,d)</code> заполняется по столбцам, как в GLSL. Не поддерживаются <code>cbuffer</code>, <code>Texture2D</code>, <code>SamplerState</code>, <code>.Sample()</code>, структуры с семантиками и вычислительные шейдеры: приложение сообщит об этом в строке состояния.</p>
+</div></dialog>
+<dialog id="ad" style="width:min(420px,92vw)"><div class="bd" style="padding:16px"><p id="am"></p><input id="ai" style="width:100%" hidden><p><small id="ah"></small></p>
+<div class="tb" style="justify-content:flex-end"><button id="ac">Отмена</button><button id="ao" class="p">OK</button></div></div></dialog>
+<script>
+@@JS@@</script></body></html>

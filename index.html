@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="Shader Lab"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-:root{--bg:#f4f4f6;--pn:#fff;--pnr:255,255,255;--tx:#1b1b1f;--mu:#6b6b76;--ac:#6d4aff;--bd:#d9d9e0;--er:#c62828;--ok:#2e7d32;color-scheme:light;box-sizing:border-box;--hh:46px;--op:.8;--ph:60dvh;--bb:1.5;--onac:#fff;--cvbg:#000;--sel:rgba(117,86,255,.38);--shade:rgba(0,0,0,.35);--scrim:rgba(0,0,0,.55)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;--bb:.5;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;--bb:.5;color-scheme:dark}
+:root{--bg:#f4f4f6;--pn:#fff;--pnr:255,255,255;--tx:#1b1b1f;--mu:#6b6b76;--ac:#6d4aff;--bd:#d9d9e0;--er:#c62828;--ok:#2e7d32;color-scheme:light;box-sizing:border-box;--hh:46px;--op:.8;--bs:clamp(0,calc((var(--op) - .1)/.4),1);--ph:60dvh;--bb:1.5;--onac:#fff;--cvbg:#000;--sel:rgba(117,86,255,.38);--shade:rgba(0,0,0,.35);--scrim:rgba(0,0,0,.55);--hc:#5d6b60;--hp:#a3279a;--hn:#0a7d33;--hk:#8f2fd1;--ht:#0b7285;--hf:#1a56db;--hu:#a85200;--hb:#c2255c;--hv:#2b2f7a;--hm:#5a6672}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;--bb:.5;color-scheme:dark;--hc:#8b9a8e;--hp:#e08bd9;--hn:#7ddc8f;--hk:#c792ea;--ht:#4fd1e6;--hf:#82aaff;--hu:#ffcb6b;--hb:#ff7a90;--hv:#c5cdf5;--hm:#a0abbb}}
+:root[data-theme=dark]{--bg:#121216;--pn:#1c1c22;--pnr:28,28,34;--tx:#e8e8ee;--mu:#9a9aa8;--ac:#7556ff;--bd:#33333d;--er:#ff6b6b;--ok:#6fd37a;--bb:.5;color-scheme:dark;--hc:#8b9a8e;--hp:#e08bd9;--hn:#7ddc8f;--hk:#c792ea;--ht:#4fd1e6;--hf:#82aaff;--hu:#ffcb6b;--hb:#ff7a90;--hv:#c5cdf5;--hm:#a0abbb}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px system-ui,sans-serif}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 header,#cv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -21,14 +21,14 @@ button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color
 #pn{position:fixed;z-index:5;display:flex;flex-direction:column;background:rgba(var(--pnr),var(--op));border:1px solid var(--bd);text-shadow:0 0 2px rgb(var(--pnr)),0 0 4px rgb(var(--pnr)),0 0 8px rgba(var(--pnr),.85);padding-bottom:env(safe-area-inset-bottom,0px)}
 #pn small,#pn label,#pn summary,#pn legend{color:var(--tx)}
 #pn.hid{display:none}
-@media(min-width:801px){#pn{top:calc(var(--hh) + env(safe-area-inset-top,0px));left:0;bottom:0;width:min(620px,48vw);border-width:0 1px 0 0}#hz{display:none}}
+@media(min-width:801px){#pn{top:calc(var(--hh) + env(safe-area-inset-top,0px));left:0;bottom:0;width:var(--pw,min(620px,48vw));border-width:0 1px 0 0}}
 @media(max-width:800px){#pn{left:0;right:0;bottom:0;height:var(--phx,var(--ph));border-width:1px 0 0;border-radius:14px 14px 0 0}header b{display:none}}
 
 
 .tc{flex:1;min-height:0;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}.tc[hidden]{display:none}
 #pn textarea{flex:1;min-height:110px;height:auto;resize:none;background:transparent}
 #pn fieldset,#pn #log{background:transparent}
-#pn #log{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;cursor:pointer;padding:6px 10px}
+#pn #log{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;cursor:pointer;padding:4px 10px}
 #pn #log.open{white-space:pre-wrap;overflow:auto;max-height:40dvh;text-overflow:clip}
 
 
@@ -46,7 +46,7 @@ button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color
 }
 @media(max-width:800px),(pointer:coarse){
  header button,#pn button,#pn select,#pn input:not([type=range]):not([type=file]):not([type=checkbox]),#mm button,#mm select,dialog button,dialog select,dialog input:not([type=range]):not([type=file]):not([type=checkbox]){min-height:44px}
- header button,#hz,#mn{min-width:44px}
+ header button,#mn{min-width:44px}
  #pn .tb select{min-height:44px}
  small,label,#pn #log,summary{font-size:14px}
 }
@@ -55,24 +55,27 @@ button{cursor:pointer}button.p{background:var(--ac);border-color:var(--ac);color
 
 #pn select,#pn input,#pn button{background:rgba(var(--pnr),.55)}#pn button.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 summary{cursor:pointer;color:var(--mu)}
-#hud{position:fixed;z-index:4;right:10px;top:calc(var(--hb,54px) + 8px);display:flex;gap:10px;font:600 13px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;pointer-events:none;-webkit-user-select:none;user-select:none}
+#hud{position:fixed;z-index:6;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;gap:10px;font:600 13px/1 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000;pointer-events:none;-webkit-user-select:none;user-select:none}
 #hud.off{display:none}
-:root{--hc:#5d6b60;--hp:#a3279a;--hn:#0a7d33;--hk:#8f2fd1;--ht:#0b7285;--hf:#1a56db;--hu:#a85200;--hb:#c2255c;--hv:#2b2f7a;--hm:#5a6672}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--hc:#8b9a8e;--hp:#e08bd9;--hn:#7ddc8f;--hk:#c792ea;--ht:#4fd1e6;--hf:#82aaff;--hu:#ffcb6b;--hb:#ff7a90;--hv:#c5cdf5;--hm:#a0abbb}}
-:root[data-theme=dark]{--hc:#8b9a8e;--hp:#e08bd9;--hn:#7ddc8f;--hk:#c792ea;--ht:#4fd1e6;--hf:#82aaff;--hu:#ffcb6b;--hb:#ff7a90;--hv:#c5cdf5;--hm:#a0abbb}
+@media(min-width:801px){#hud{top:calc(var(--hb,54px) + 8px);bottom:auto}}
 /* редактор с подсветкой: прозрачная textarea поверх <pre> */
-#pn .ew,#pn #log{background:rgba(var(--pnr),var(--op));-webkit-backdrop-filter:blur(10px) brightness(var(--bb));backdrop-filter:blur(10px) brightness(var(--bb));border-radius:8px}
-#pn .ew{position:relative;flex:1;min-height:110px}
-#pn .ew textarea,#pn .ew pre{position:absolute;inset:0;margin:0;box-sizing:border-box;padding:10px;font:13px/1.45 ui-monospace,Consolas,monospace;letter-spacing:normal;font-variant-ligatures:none;white-space:pre;tab-size:2;word-wrap:normal;overflow-wrap:normal}
-#pn .ew textarea{z-index:1;width:100%;height:100%;min-height:0;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--tx);text-shadow:none;overflow:auto}
+#pn .ew,#pn #log{background:rgba(var(--pnr),var(--op));-webkit-backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));border-radius:8px}
+#pn .ew{position:relative;flex:1;min-height:56px}
+#pn .ew textarea,#pn .ew pre{position:absolute;inset:0;margin:0;box-sizing:border-box;padding:10px;font:var(--efs,13px)/1.45 ui-monospace,Consolas,monospace;letter-spacing:normal;font-variant-ligatures:none;white-space:pre;tab-size:2;word-wrap:normal;overflow-wrap:normal}
+#pn .ew textarea{z-index:1;width:100%;height:100%;min-height:0;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--tx);text-shadow:none;overflow:auto;outline:none}
+html.kb #pn .ew textarea:focus{outline:2px solid var(--ac);outline-offset:-3px;border-radius:6px}
 #pn .ew textarea::selection{background:var(--sel)}
 #pn .ew pre{z-index:0;overflow:hidden;pointer-events:none;border:1px solid transparent;padding-right:34px;padding-bottom:34px;color:var(--tx);background:transparent}
 #hl .hc{color:var(--hc);font-style:italic}#hl .hp{color:var(--hp)}#hl .hs,#hl .hn{color:var(--hn)}#hl .hk{color:var(--hk)}#hl .ht{color:var(--ht)}
 #hl .hf{color:var(--hf)}#hl .hu{color:var(--hu)}#hl .hb{color:var(--hb)}#hl .hv{color:var(--hv)}#hl .hm{color:var(--hm)}
+#pn.hi{text-shadow:0 0 1px rgb(var(--pnr)),0 0 2px rgb(var(--pnr)),0 0 3px rgb(var(--pnr)),1px 0 0 rgb(var(--pnr)),-1px 0 0 rgb(var(--pnr)),0 1px 0 rgb(var(--pnr)),0 -1px 0 rgb(var(--pnr)),0 0 6px rgb(var(--pnr)),0 0 10px rgb(var(--pnr))}
+/* при высокой прозрачности в светлой теме цвета кода темнее */
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) #pn.hi{--hc:#3a4a3e;--hp:#7d1a76;--hn:#0a5a25;--hk:#62189a;--ht:#06505e;--hf:#1238a0;--hu:#6e3500;--hb:#8f1238;--hv:#1c2060;--hm:#3d4752}}
+:root[data-theme=light] #pn.hi{--hc:#3a4a3e;--hp:#7d1a76;--hn:#0a5a25;--hk:#62189a;--ht:#06505e;--hf:#1238a0;--hu:#6e3500;--hb:#8f1238;--hv:#1c2060;--hm:#3d4752}
 /* режим «без рамок»: текст поверх шейдера, фон растворяется к краю окна */
 #pn.nf{--fd:to top;border:0;border-radius:0;background:none}
 @media(min-width:801px){#pn.nf{--fd:to right}}
-#pn.nf::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(var(--pnr),calc(2*var(--op) - var(--op)*var(--op)));-webkit-backdrop-filter:blur(10px) brightness(var(--bb));backdrop-filter:blur(10px) brightness(var(--bb));-webkit-mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%)}
+#pn.nf::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(var(--pnr),calc(2*var(--op) - var(--op)*var(--op)));-webkit-backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));-webkit-mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%)}
 
 #pn.nf .ew,#pn.nf #log{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
 #pn.nf .ew textarea,#pn.nf .ew pre{border-color:transparent}
@@ -100,7 +103,7 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 #mm{position:fixed;z-index:8;width:min(360px,94vw);overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--pn);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px var(--shade)}
 #mm[hidden]{display:none}
 #mm .mh{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);padding:6px 4px 0}
-#mm .mr{display:flex;gap:6px}#mm select{min-height:40px}
+#mm .mr{display:flex;gap:6px}#fsm,#fsp{min-width:44px;text-align:center}#mm select{min-height:40px}
 #mm .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}#mm .mg .full{grid-column:1/-1}
 #mm button{text-align:left;min-height:42px}
 #mm button:hover,#mm button:focus-visible{border-color:var(--ac)}
@@ -110,20 +113,33 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 #mm label.op input{flex:1;width:auto;min-width:120px;padding:0}#mm .li{display:none}
 #sm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:9;max-width:92vw;padding:6px 12px;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:8px;pointer-events:none}
 @media(max-width:800px),(pointer:coarse){#mm button,#mm select{min-height:44px}}
+#gr{position:absolute;z-index:3;left:0;right:0;top:-10px;height:28px;cursor:ns-resize;touch-action:none;display:flex;justify-content:center;align-items:flex-start;padding-top:12px;outline-offset:-3px;-webkit-user-select:none;user-select:none}
+#gr::before{content:'';width:28px;height:3px;border-radius:2px;background:var(--tx);opacity:.22;transition:opacity .15s,width .15s}
+#gr:hover::before,#gr.on::before,#gr:focus-visible::before{opacity:.8}#gr.on::before{width:44px}
+@media(max-width:800px){#pn .tc{padding-top:14px}}
+@media(min-width:801px){#gr{left:auto;top:0;bottom:0;right:-10px;width:28px;height:auto;cursor:ew-resize;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 12px}
+ #gr::before{width:3px;height:28px}#gr.on::before{width:3px;height:44px}#pn .tc{padding-right:16px}}
 .dlg{width:min(520px,94vw)}
-#pn.nf .tc{padding-top:28px}
+#pn.nf .tc{padding-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#log .li2{display:inline-block;vertical-align:-3px;margin-right:6px}
+@media(max-width:800px){html.hud #pn #log{padding-right:var(--hudw,165px)}}
+#upd{position:fixed;z-index:9;left:50%;transform:translateX(-50%);top:calc(var(--hb,54px) + 8px);display:flex;gap:8px;align-items:center;max-width:94vw;padding:8px 10px 8px 14px;background:var(--pn);color:var(--tx);border:1px solid var(--ac);border-radius:10px;box-shadow:0 8px 24px var(--shade)}
+#upd[hidden]{display:none}
+@media(max-width:800px),(pointer:coarse){#upd button{min-height:44px;min-width:44px}}
 </style></head><body>
 <header>
 <b>Shader Lab</b>
-<button id="tg" aria-label="Скрыть панель"><span class="ic">▾</span><span class="sh"> Скрыть</span><span class="ex"> панель</span></button>
+<button id="tg" aria-label="Скрыть панель" title="Скрыть панель"></button>
 <button id="pl" aria-label="Пауза"><span class="ic">⏸</span><span class="tx"> Пауза</span></button><button id="rs" aria-label="Сброс камеры и времени"><span class="ic">⟲</span><span class="tx"> Сброс</span></button>
 <button id="fs" title="На весь экран" aria-label="На весь экран" hidden>⛶</button>
-<button id="hb" title="Памятка по переменным и текстурам" style="margin-left:auto">Памятка</button>
+<button id="hb" title="Памятка по переменным и текстурам" aria-label="Памятка" style="margin-left:auto"></button>
 <button id="mn" aria-haspopup="true" aria-expanded="false" aria-label="Меню: шейдеры, текстуры, рендер, вид" title="Шейдеры, текстуры, рендер, вид…">⋯</button>
 </header>
 <canvas id="cv"></canvas>
 <div id="hud" aria-hidden="true"><span id="tm"></span><span id="fp"></span></div>
 <div id="pn" role="region" aria-label="Панель редактора">
+<div id="gr" role="separator" tabindex="0" aria-label="Изменить размер окна" aria-valuemin="10" aria-valuemax="100" aria-valuenow="50" title="Потяните, чтобы изменить размер. Двойное касание: авто."></div>
 <div class="tc" id="t-code">
 <small id="wn" style="color:var(--er)"></small>
 <div class="ew"><pre id="hl" aria-hidden="true"></pre><textarea id="ed" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Код шейдера" title="Tab — отступ. Esc, затем Tab (или Shift+Tab) — выйти из редактора."></textarea></div>
@@ -136,12 +152,15 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 <select id="lib" aria-label="Примеры и мои шейдеры" title="Примеры и мои шейдеры" style="flex:1;min-width:0"></select></div>
 <div class="mg"><button id="sv" class="p">Сохранить…</button><button id="rm">Удалить</button><button id="dw">Скачать файл</button><button id="op">Открыть файл</button><button id="sg" class="full">Показать итоговый GLSL</button></div>
 <div class="mh">Инструменты</div>
-<div class="mg"><button id="otx">Текстуры…</button><button id="orn">Рендер в ZIP…</button></div>
+<div class="mg"><button id="otx">Текстуры…</button><button id="orn">Рендер в ZIP…</button><button id="obk" class="full">Резервная копия…</button></div>
 <div class="mh">Вид</div>
-<label class="op" title="Прозрачность окна"><span class="lt">Прозрачность</span><span class="li" aria-hidden="true">◐</span><input id="opc" type="range" min="0" max="0.5" step="0.05" value="0.2" aria-label="Прозрачность окна"></label>
-<div class="mg"><button id="hz">Высота окна</button><button id="qb">Качество превью: авто</button><button id="nfb">Окно без рамок: выкл</button><button id="hdb">Время и FPS: вкл</button><button id="th" title="Тема оформления" aria-label="Тема: авто"><span class="ic">◐</span><span class="tx"> Тема: авто</span></button><button id="ins" hidden>Установить приложение</button></div>
+<label class="op" title="Прозрачность окна"><span class="lt">Прозрачность</span><span class="li" aria-hidden="true">◐</span><input id="opc" type="range" min="0" max="0.8" step="0.05" value="0.2" aria-label="Прозрачность окна"></label>
+<small id="trh" hidden>Выше 50% читаемость кода зависит от шейдера за ним: у букв включается контур.</small>
+<div class="mr" style="align-items:center"><span id="fsl" style="flex:1;font-size:14px">Размер текста: 13</span><button id="fsm" data-keep aria-label="A−, уменьшить текст">A−</button><button id="fsp" data-keep aria-label="A+, увеличить текст">A+</button></div>
+<div class="mg"><button id="qb">Качество превью: авто</button><button id="nfb">Окно без рамок: выкл</button><button id="hdb">Время и FPS: вкл</button><button id="th" title="Тема оформления" aria-label="Тема: авто"><span class="ic">◐</span><span class="tx"> Тема: авто</span></button><button id="ins" hidden>Установить приложение</button></div>
 </div>
 <small id="sm" role="status" aria-live="polite"></small>
+<div id="upd" role="alert" hidden><span>Доступна новая версия приложения.</span><button id="updb" class="p">Обновить</button><button id="updx" aria-label="Закрыть уведомление">✕</button></div>
 <input id="of" type="file" accept=".glsl,.hlsl,.frag,.fx,.txt,text/plain" hidden>
 <dialog id="dt" class="dlg"><div class="hd"><b>Текстуры</b><button class="dx">Закрыть ✕</button></div><div class="bd">
 <fieldset><legend>Текстуры (iChannel0, iChannel1)</legend>
@@ -150,6 +169,11 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 <input id="tf" type="file" accept="image/*" hidden>
 <small>В GLSL: texture(iChannel0, uv). В HLSL: tex2D(iChannel0, uv). Текстуры повторяются (REPEAT) и используют mipmap.</small>
 </fieldset></div></dialog>
+<dialog id="db" class="dlg"><div class="hd"><b>Резервная копия</b><button class="dx">Закрыть ✕</button></div><div class="bd">
+<p>Сохраните все шейдеры, черновики и настройки одним файлом или восстановите их из такого файла, например на другом устройстве.</p>
+<p><small id="bkst" role="status" aria-live="polite"></small></p>
+<div class="tb"><button id="bke" class="p">Скачать копию</button><button id="bki">Восстановить из файла…</button></div>
+<input id="bkf" type="file" accept=".json,application/json" hidden></div></dialog>
 <dialog id="dr" class="dlg"><div class="hd"><b>Рендер в секвенцию изображений</b><button class="dx">Закрыть ✕</button></div><div class="bd">
 <fieldset><legend>Параметры</legend>
 <label>Ширина<input id="W" type="number" value="1280" min="16" max="4096"></label>
@@ -165,14 +189,16 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 </fieldset></div></dialog>
 <dialog id="hp"><div class="hd"><b>Памятка: переменные и текстуры</b><button id="hx">Закрыть ✕</button></div><div class="bd">
 <h3>Управление</h3>
-<p>Шейдер компилируется сам через полсекунды после правки (Ctrl+Enter — сразу). Строка состояния под редактором показывает результат компиляции, нажмите на неё, чтобы развернуть полный текст ошибок.</p>
-<p>Вращение сцены: тяните мышью или пальцем по изображению. Зум: колесо мыши или щипок. «Сброс» возвращает камеру. Прозрачность и высоту окна с кодом настраивают в меню «⋯», а кнопка «Скрыть» открывает изображение целиком.</p>
-<p>Меню «⋯» в правом верхнем углу: язык шейдера, примеры и «Мои шейдеры», сохранение, скачивание и открытие файлов, итоговый GLSL после трансляции, текстуры, рендер, прозрачность и высота окна, качество превью, окно без рамок, время и FPS, тема.</p>
+<p>Шейдер компилируется сам через полсекунды после правки (Ctrl+Enter — сразу). Под редактором зелёная галочка означает, что шейдер скомпилирован, а красный треугольник — ошибку (нажмите на строку, чтобы развернуть полный текст).</p>
+<p>Вращение сцены: тяните мышью или пальцем по изображению. Зум: колесо мыши или щипок. «Сброс» возвращает камеру. Прозрачность окна с кодом настраивается в меню «⋯». Размер окна меняется перетаскиванием полоски на его краю (на телефоне вверх и вниз, на компьютере вправо и влево), двойное касание возвращает автоподбор. Кнопка с глазом в шапке скрывает и показывает окно с кодом, открывая изображение целиком.</p>
+<p>Меню «⋯» в правом верхнем углу: язык шейдера, примеры и «Мои шейдеры», сохранение, скачивание и открытие файлов, итоговый GLSL после трансляции, текстуры, рендер, прозрачность окна, качество превью, окно без рамок, время и FPS, тема.</p>
 <p>GLSL: <code>void mainImage(out vec4 o, in vec2 p)</code> (стиль Shadertoy). HLSL: <code>float4 mainImage(float2 p)</code>, код транслируется в GLSL ES 3.0. Для 3D доступны <code>iCam</code>, <code>camPos(d)</code>, <code>camMat(ro)</code>.</p>
+<p>Размер текста в редакторе: щипок двумя пальцами (на компьютере Ctrl + колесо мыши) или кнопки «A−» и «A+» в меню «⋯». Прозрачность окна можно довести до 80%, при высокой прозрачности буквы получают контур для читаемости.</p>
+<p>Резервная копия (меню «⋯»): скачивает все шейдеры, черновики и настройки одним файлом JSON и восстанавливает их из такого файла. Делайте копии: браузер может очистить данные сайта при нехватке места.</p>
 <p>Клавиатура: в редакторе Tab вставляет отступ, а Esc и затем Tab (или Shift+Tab) выводит фокус из редактора. На изображении (фокус клавишей Tab): стрелки вращают камеру, «+» и «−» меняют масштаб, «0» сбрасывает камеру.</p>
 <p>Качество превью (меню «⋯»): «авто» подбирает разрешение по частоте кадров, а при слабой видеокарте можно выбрать 75, 50 или 25 %. Флажок «Превью в пропорциях кадра» в окне «Рендер» показывает сцену в тех же пропорциях, что и итоговые кадры. Большие рендеры скачиваются несколькими ZIP-частями, чтобы не переполнять память.</p>
 <h3>Точка входа</h3>
-<div class="tw"><table><tr><th></th><th>GLSL</th><th>HLSL</th></tr>
+<div class="tw"><table><tr><th>Что</th><th>GLSL</th><th>HLSL</th></tr>
 <tr><td>Функция</td><td><code>void mainImage(out vec4 o, in vec2 p)</code></td><td><code>float4 mainImage(float2 p) : SV_Target</code></td></tr>
 <tr><td>Начало координат пикселя</td><td>снизу слева</td><td>сверху слева (ось Y вниз)</td></tr>
 <tr><td>Результат</td><td>записать цвет в <code>o</code></td><td><code>return float4(...)</code></td></tr></table></div>
@@ -219,16 +245,19 @@ uv += 0.02 * float2(sin(uv.y * 20.0 + iTime * 2.0), cos(uv.x * 20.0 + iTime * 2.
 <tr><td><code>mul(a, b)</code></td><td><code>(b) * (a)</code></td></tr>
 <tr><td><code>lerp</code>, <code>frac</code>, <code>atan2</code>, <code>rsqrt</code></td><td><code>mix</code>, <code>fract</code>, <code>atan</code>, <code>inversesqrt</code></td></tr>
 <tr><td><code>ddx</code>, <code>ddy</code></td><td><code>dFdx</code>, <code>dFdy</code></td></tr>
-<tr><td><code>saturate</code>, <code>fmod</code>, <code>rcp</code></td><td>вспомогательные функции для float и vec2–vec4 (saturate, fmod)</td></tr>
+<tr><td><code>saturate</code>, <code>fmod</code>, <code>rcp</code>, <code>mad</code>, <code>log10</code>, <code>exp10</code>, <code>sincos</code>, <code>clip</code>, <code>isfinite</code></td><td>вспомогательные функции для float и vec2–vec4</td></tr>
 <tr><td><code>static</code>, <code>[unroll]</code>, <code>: SV_Target</code></td><td>удаляются</td></tr>
 <tr><td><code>tex2D(s, uv)</code></td><td><code>texture(s, vec2(uv.x, 1.0 - uv.y))</code></td></tr></table></div>
-<p><b>Ограничения.</b> Целые числа в float-выражениях пишите с точкой (<code>1.0</code>, не <code>1</code>). <code>float2x2(a,b,c,d)</code> заполняется по столбцам, как в GLSL. Не поддерживаются <code>cbuffer</code>, <code>sincos</code>, структуры с семантиками и компьютные шейдеры.</p>
+<p><b>Ограничения.</b> Целые числа в float-выражениях пишите с точкой (<code>1.0</code>, не <code>1</code>). <code>float2x2(a,b,c,d)</code> заполняется по столбцам, как в GLSL. Не поддерживаются <code>cbuffer</code>, <code>Texture2D</code>, <code>SamplerState</code>, <code>.Sample()</code>, структуры с семантиками и вычислительные шейдеры: приложение сообщит об этом в строке состояния.</p>
 </div></dialog>
 <dialog id="ad" style="width:min(420px,92vw)"><div class="bd" style="padding:16px"><p id="am"></p><input id="ai" style="width:100%" hidden><p><small id="ah"></small></p>
 <div class="tb" style="justify-content:flex-end"><button id="ac">Отмена</button><button id="ao" class="p">OK</button></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s),ed=$('#ed'),logEl=$('#log');
-function setLog(t,c){logEl.classList.remove('ok','er');if(c)logEl.classList.add(c);logEl.textContent=t}
+function setLog(t,c){logEl.classList.remove('ok','er');if(c)logEl.classList.add(c);logEl.textContent='';
+ if(c=='ok'||c=='er'){const i=document.createElement('span');i.className='li2';i.innerHTML=c=='ok'?IC.ok:IC.warn;logEl.append(i)}
+ if(c=='ok'&&t.startsWith('✓')){const sr=document.createElement('span');sr.className='sr';sr.textContent=t.replace(/^✓\s*/,'');logEl.append(sr);logEl.title='Шейдер скомпилирован'}
+ else{logEl.append(document.createTextNode(t));logEl.title='Нажмите, чтобы развернуть или свернуть'}}
 // подсветка синтаксиса GLSL/HLSL
 const HK=new Set('if else for while do break continue return discard switch case default struct const in out inout uniform varying attribute layout precision highp mediump lowp flat smooth centroid true false static cbuffer register typedef namespace class volatile shared groupshared'.split(' '));
 const HT=/^(?:void|float|int|uint|bool|double|half|vec[234]|[iub]vec[234]|mat[234](?:x[234])?|(?:float|int|uint|bool|half|double)[1-4](?:x[1-4])?|matrix|vector|sampler\w*|(?:RW)?Texture\w*|SamplerState|SamplerComparisonState)$/;
@@ -259,7 +288,11 @@ ed.addEventListener('input',()=>saveDraft());
 ed.addEventListener('scroll',()=>{hlEl.scrollTop=ed.scrollTop;hlEl.scrollLeft=ed.scrollLeft});
 const svg=d=>'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;fill:currentColor;stroke:none">'+d+'</svg>';
 const sv2=d=>'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round">'+d+'</svg>';
-const IC={pause:svg('<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'),play:svg('<path d="M8 5v14l11-7z"/>'),
+const IC={eye:sv2('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ eyeoff:sv2('<path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.6 0 3-.4 4.2-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>'),
+ doc:sv2('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'),
+ ok:sv2('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'),
+ warn:sv2('<path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5v.01"/>'),pause:svg('<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'),play:svg('<path d="M8 5v14l11-7z"/>'),
  reset:sv2('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>'),theme:sv2('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>'),
  fs:sv2('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),fsx:sv2('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>')};
 function setBtn(b,parts,label){b.textContent='';parts.forEach(([c,t])=>{const e=document.createElement('span');e.className=c;if(t.startsWith('<svg'))e.innerHTML=t;else e.textContent=t;b.append(e)});if(label)b.setAttribute('aria-label',label)}
@@ -839,10 +872,22 @@ function ask(msg,def,hint,ok,no){return new Promise(res=>{const d=$('#ad'),i=$('
  $('#ao').onclick=()=>done(def==null?true:i.value.trim());$('#ac').onclick=()=>done(null);
  d.onclose=()=>res(null);i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('#ao').click()}};
  d.showModal();if(def!=null){i.focus();i.select()}})}
+// версия формата данных: ключ «schema»; для данных старых версий ключа нет (считается 0)
+const SCHEMA=1,BK_KEYS=['shaders','drafts','last','chans','tr','nf','hud','efs','q','frame','phf','pwf','seen'];
+const MIGRATIONS=[/* function(v0→v1){…} — сюда добавляются преобразования данных при смене формата */];
+let dataTooNew=false;
+(function migrate(){const v=+S.get('schema',0)||0;if(v>SCHEMA){dataTooNew=true;return}
+ for(let i=v;i<SCHEMA;i++){if(MIGRATIONS[i])MIGRATIONS[i]()}
+ if(v<SCHEMA)S.set('schema',SCHEMA)})();
 let mine=S.get('shaders',[]),curLang='glsl';if(!Array.isArray(mine))mine=[];
 mine=mine.filter(m=>m&&typeof m.id=='string'&&typeof m.name=='string'&&typeof m.code=='string'&&(m.lang=='glsl'||m.lang=='hlsl'));
 const dr=S.get('drafts',{});const drafts=dr&&typeof dr=='object'&&!Array.isArray(dr)?dr:{};
-function note(m,ms){const el=$('#sm');el.textContent=m;clearTimeout(note.t);note.t=setTimeout(()=>el.textContent='',ms||2500)}
+function note(m,ms){const el=$('#sm'),pnEl=document.getElementById('pn');el.textContent=m;
+ if(pnEl&&!pnEl.classList.contains('hid')){const r=pnEl.getBoundingClientRect();
+  if(innerWidth<=800){el.style.left='50%';el.style.bottom=Math.round(innerHeight-r.top+10)+'px'}
+  else{el.style.left=Math.round(r.right+(innerWidth-r.right)/2)+'px';el.style.bottom='16px'}}
+ else{el.style.left='50%';el.style.bottom='calc(env(safe-area-inset-bottom,0px) + 16px)'}
+ clearTimeout(note.t);note.t=setTimeout(()=>el.textContent='',ms||2500)}
 function saveDraft(){drafts[curLang]=ed.value;S.set('drafts',drafts);S.set('last',{lang:curLang,lib:$('#lib').value})}
 function upd(){$('#rm').disabled=!String($('#lib').value).startsWith('u:')}
 function fillMine(){const old=$('#mg');if(old)old.remove();if(!mine.length)return;
@@ -858,7 +903,7 @@ $('#sv').onclick=async()=>{const o=$('#lib').selectedOptions[0],def=o?o.text.rep
  if(!nm)return;
  let m=mine.find(x=>x.name==nm&&x.lang==curLang);
  if(m)m.code=ed.value;else{m={id:Date.now().toString(36),name:nm,lang:curLang,code:ed.value};mine.push(m)}
- const ok=S.set('shaders',mine);fillMine();$('#lib').value='u:'+m.id;upd();saveDraft();
+ const ok=S.set('shaders',mine);if(ok)ensurePersist();fillMine();$('#lib').value='u:'+m.id;upd();saveDraft();
  note(ok?'Сохранено ✓':LS?'Не удалось записать в память браузера. Используйте «Скачать файл»':'Сохранено только до закрытия вкладки')};
 $('#rm').onclick=async()=>{const v=$('#lib').value,m=mine.find(x=>'u:'+x.id==v);if(!m||!await ask('Удалить шейдер «'+m.name+'»? Это действие нельзя отменить.',null,null,'Удалить','Оставить'))return;
  mine=mine.filter(x=>x!=m);S.set('shaders',mine);fillMine();loadEx(lastLib[curLang]);note('Удалено')};
@@ -883,16 +928,26 @@ const HLP=`
 float saturate(float x){return clamp(x,0.,1.);}vec2 saturate(vec2 x){return clamp(x,0.,1.);}vec3 saturate(vec3 x){return clamp(x,0.,1.);}vec4 saturate(vec4 x){return clamp(x,0.,1.);}
 float fmod(float x,float y){return x-y*trunc(x/y);}vec2 fmod(vec2 x,vec2 y){return x-y*trunc(x/y);}vec3 fmod(vec3 x,vec3 y){return x-y*trunc(x/y);}vec4 fmod(vec4 x,vec4 y){return x-y*trunc(x/y);}
 float rcp(float x){return 1./x;}
+float mad(float a,float b,float c){return a*b+c;}vec2 mad(vec2 a,vec2 b,vec2 c){return a*b+c;}vec3 mad(vec3 a,vec3 b,vec3 c){return a*b+c;}vec4 mad(vec4 a,vec4 b,vec4 c){return a*b+c;}
+float log10(float x){return log(x)*0.4342944819;}vec2 log10(vec2 x){return log(x)*0.4342944819;}vec3 log10(vec3 x){return log(x)*0.4342944819;}vec4 log10(vec4 x){return log(x)*0.4342944819;}
+float exp10(float x){return exp(x*2.302585093);}vec2 exp10(vec2 x){return exp(x*2.302585093);}vec3 exp10(vec3 x){return exp(x*2.302585093);}vec4 exp10(vec4 x){return exp(x*2.302585093);}
+void sincos(float x,out float s,out float c){s=sin(x);c=cos(x);}void sincos(vec2 x,out vec2 s,out vec2 c){s=sin(x);c=cos(x);}void sincos(vec3 x,out vec3 s,out vec3 c){s=sin(x);c=cos(x);}void sincos(vec4 x,out vec4 s,out vec4 c){s=sin(x);c=cos(x);}
+void clip(float x){if(x<0.)discard;}void clip(vec2 x){if(any(lessThan(x,vec2(0))))discard;}void clip(vec3 x){if(any(lessThan(x,vec3(0))))discard;}void clip(vec4 x){if(any(lessThan(x,vec4(0))))discard;}
+bool isfinite(float x){return !(isnan(x)||isinf(x));}
 vec4 tex2D_(sampler2D s,vec2 u){return texture(s,vec2(u.x,1.-u.y));}`;
 function mulFix(s){let r;while((r=/\bmul\s*\(/.exec(s))){let st=r.index+r[0].length,d=1,a=[],j=st,b=st;for(;j<s.length;j++){const c=s[j];if(c=='(')d++;else if(c==')'){if(!--d)break}else if(c==','&&d==1){a.push(s.slice(b,j));b=j+1}}a.push(s.slice(b,j));if(j>=s.length)throw new Error('HLSL: не закрыта скобка в вызове mul(');if(a.length!=2)throw new Error('HLSL: mul() принимает ровно два аргумента');s=s.slice(0,r.index)+'(('+a[1]+')*('+a[0]+'))'+s.slice(j+1)}return s}
-function hl(s){s=s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/\/\/.*/g,'');s=mulFix(s);
+function hl(s){s=s.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/\/\/.*/g,'');const bad=/\b(cbuffer|tbuffer|Texture[123]D\w*|TextureCube\w*|SamplerState|SamplerComparisonState|RWTexture\w*|StructuredBuffer|RWStructuredBuffer|ByteAddressBuffer|groupshared|numthreads)\b/.exec(s);
+ if(bad)throw new Error('HLSL: «'+bad[1]+'» не поддерживается. Текстуры читайте через tex2D(iChannel0, uv), а параметры задавайте константами в коде.');
+ if(/\.\s*Sample(?:Level|Grad|Bias|Cmp)?\s*\(/.test(s))throw new Error('HLSL: метод .Sample() не поддерживается, используйте tex2D(iChannel0, uv).');
+ s=mulFix(s);
  s=s.replace(/\bfloat([234])x([234])\b/g,(m,r,c)=>r==c?'mat'+r:'mat'+c+'x'+r).replace(/\bfloat([234])\b/g,'vec$1').replace(/\b(u?int|bool)([234])\b/g,(m,t,n)=>({int:'ivec',uint:'uvec',bool:'bvec'}[t])+n)
-  .replace(/\bhalf\b/g,'float').replace(/\bstatic\s+/g,'').replace(/\[\s*(unroll|loop|branch)[^\]]*\]/g,'')
+  .replace(/\b(half|double|min16float|min10float)\b/g,'float').replace(/\bmin1[26]int\b/g,'int').replace(/\bmin16uint\b/g,'uint').replace(/\bstatic\s+/g,'').replace(/\[\s*(unroll|loop|branch)[^\]]*\]/g,'')
   .replace(/\btex2D\s*\(/g,'tex2D_(').replace(/\blerp\b/g,'mix').replace(/\bfrac\b/g,'fract').replace(/\batan2\b/g,'atan').replace(/\brsqrt\b/g,'inversesqrt').replace(/\bddx\b/g,'dFdx').replace(/\bddy\b/g,'dFdy')
   .replace(/\s*:\s*(SV_\w+|TEXCOORD\d*|COLOR\d*|POSITION\d*|NORMAL\d*)\b/g,'').replace(/vec4\s+mainImage\s*\(\s*vec2\s+(\w+)\s*\)/,'vec4 mainImage_(vec2 $1)');
  return s}
-function build(){const h=$('#lang').value=='hlsl';
- return PRE+(h?HLP:'')+'\n#line 1\n'+(h?hl(ed.value):ed.value)+'\n'+(h?'void main(){_o=mainImage_(vec2(gl_FragCoord.x,iResolution.y-gl_FragCoord.y));}':'void main(){mainImage(_o,gl_FragCoord.xy);_o.a=1.;}')}
+function build(){const h=$('#lang').value=='hlsl',code=h?hl(ed.value):ed.value;
+ if(h&&!/\bmainImage_\(/.test(code))throw new Error('HLSL: не найдена функция float4 mainImage(float2 fragCoord) : SV_Target');
+ return PRE+(h?HLP:'')+'\n#line 1\n'+code+'\n'+(h?'void main(){_o=mainImage_(vec2(gl_FragCoord.x,iResolution.y-gl_FragCoord.y));}':'void main(){mainImage(_o,gl_FragCoord.xy);_o.a=1.;}')}
 
 function mk(cv){const gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});if(!gl)return null;let pr=null,u={};const tx=[null,null];
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return[o,gl.getShaderInfoLog(o)||'',gl.getShaderParameter(o,gl.COMPILE_STATUS)]};
@@ -919,7 +974,7 @@ function compile(){saveDraft();upd();if(!pv)return;let src;try{src=build()}catch
  setLog(e||'✓ Шейдер скомпилирован',e?'er':'ok')}
 ed.oninput=()=>{clearTimeout(tmr);tmr=setTimeout(compile,450)};
 let tabFree=false,kbd=false;
-addEventListener('keydown',e=>{if(e.key=='Tab')kbd=true},true);addEventListener('pointerdown',()=>kbd=false,true);
+addEventListener('keydown',e=>{if(e.key=='Tab'){kbd=true;document.documentElement.classList.add('kb')}},true);addEventListener('pointerdown',()=>{kbd=false;document.documentElement.classList.remove('kb')},true);
 ed.onfocus=()=>{tabFree=false;if(kbd)note('Esc, затем Tab — выйти из редактора',4500)};
 ed.onkeydown=e=>{
  if(e.key=='Escape'){tabFree=true;note('Tab теперь переводит фокус дальше');return}
@@ -948,7 +1003,7 @@ cv.onkeydown=e=>{const k=e.key;let ok=true;
  else if(k=='+'||k=='=')cam[2]=cl(cam[2]/1.1,.4,3);else if(k=='-'||k=='_')cam[2]=cl(cam[2]*1.1,.4,3);else if(k=='0'){cam[0]=0;cam[1]=.3;cam[2]=1}else ok=false;
  if(ok){auto=false;e.preventDefault()}};
 function mv(e,d){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*cv.width,y=(1-(e.clientY-r.top)/r.height)*cv.height;mouse[0]=x;mouse[1]=y;if(d){mouse[2]=x;mouse[3]=y}}
-const QM=['auto',1,.75,.5,.25];let qi=Math.max(0,Math.min(QM.length-1,+S.get('q',0)||0)),qs=1,good=0,fc=0,ft=0;
+const QM=['auto',1,.75,.5,.25];let qi=Math.max(0,Math.min(QM.length-1,+S.get('q',0)||0)),qs=1,good=0,fc=0,ft=0,hudW=0;
 function qName(){return QM[qi]=='auto'?'авто':Math.round(QM[qi]*100)+'%'}
 function qLabel(){$('#qb').textContent='Качество превью: '+qName()}
 $('#qb').onclick=()=>{qi=(qi+1)%QM.length;S.set('q',qi);qs=1;good=0;qLabel();note('Качество превью: '+qName())};
@@ -956,11 +1011,11 @@ function loop(now){const raw=(now-last)/1000,dt=Math.min(raw,.1);last=now;
  if(playing){t+=dt;fr++;if(auto)cam[0]+=dt*.4}
  const q=QM[qi]=='auto'?qs:QM[qi],d=Math.min(devicePixelRatio||1,1.5)*q;
  if(pv&&!busy)pv.draw(t,fr,Math.max(2,Math.round(cv.clientWidth*d)),Math.max(2,Math.round(cv.clientHeight*d)),mouse,cam);
- $('#tm').textContent='t = '+t.toFixed(2)+' c';fc++;ft+=raw;
+ $('#tm').textContent=t.toFixed(2)+' c';fc++;ft+=raw;
  if(ft>=1){const f=fc/ft;
   if(QM[qi]=='auto'&&ft<2&&!busy&&document.visibilityState=='visible'){
    if(f<28){good=0;if(qs>.3)qs=Math.max(.3,qs*.8)}else if(f>=55){if(++good>=3&&qs<1){qs=Math.min(1,qs*1.1);good=0}}else good=0}
-  $('#fp').textContent=Math.round(f)+' fps'+(q<1?' · '+Math.round(q*100)+'%':'');fc=0;ft=0}
+  $('#fp').textContent=Math.round(f)+' fps'+(q<1?' · '+Math.round(q*100)+'%':'');fc=0;ft=0;const hw=($('#hud').offsetWidth||0)+26;if(hw!==hudW){hudW=hw;document.documentElement.style.setProperty('--hudw',hw+'px')}}
  requestAnimationFrame(loop)}
 
 // ZIP (без сжатия)
@@ -1036,9 +1091,13 @@ fsb.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else do
 document.addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement;fsb.innerHTML=on?IC.fsx:IC.fs;fsb.title=on?'Выйти из полного экрана':'На весь экран';fsb.setAttribute('aria-label',fsb.title)});
 let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#ins').hidden=false});
-addEventListener('appinstalled',()=>{dip=null;$('#ins').hidden=true});
+addEventListener('appinstalled',()=>{dip=null;$('#ins').hidden=true;ensurePersist()});
 $('#ins').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#ins').hidden=true};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+// уведомление о новой версии: новый service worker взял управление уже открытой страницей
+{const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#upd').hidden=false});
+ $('#updb').onclick=()=>location.reload();$('#updx').onclick=()=>{$('#upd').hidden=true}}
 // строка состояния: клик/Enter разворачивает полный текст
 logEl.onclick=()=>{logEl.classList.toggle('open');fitPanel()};
 logEl.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();logEl.classList.toggle('open')}};
@@ -1048,37 +1107,108 @@ function closeMenu(){mm.hidden=true;mn.setAttribute('aria-expanded','false')}
 mn.onclick=e=>{e.stopPropagation();if(!mm.hidden){closeMenu();return}
  const r=mn.getBoundingClientRect();mm.hidden=false;mm.style.top=(r.bottom+4)+'px';mm.style.right=Math.max(8,innerWidth-r.right)+'px';
  mm.style.maxHeight=Math.max(120,innerHeight-r.bottom-12)+'px';mn.setAttribute('aria-expanded','true');$('#lang').focus()};
-mm.addEventListener('click',e=>{if(e.target.closest('button'))closeMenu()});
+mm.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('[data-keep]'))closeMenu()});
 mm.addEventListener('change',e=>{if(e.target.id=='lang'||e.target.id=='lib')closeMenu()});
 document.addEventListener('click',e=>{if(!mm.hidden&&!mm.contains(e.target))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!mm.hidden){closeMenu();mn.focus()}});
 // режим «без рамок» и показ времени/FPS
-function applyNf(on){$('#pn').classList.toggle('nf',on);setTimeout(fitPanel,0);const mx=on?.35:.5;$('#opc').max=mx;if(+$('#opc').value>mx)setTr(mx);$('#nfb').textContent='Окно без рамок: '+(on?'вкл':'выкл');S.set('nf',on)}
-function applyHud(on){$('#hud').classList.toggle('off',!on);$('#hdb').textContent='Время и FPS: '+(on?'вкл':'выкл');S.set('hud',on)}
+function applyNf(on){$('#pn').classList.toggle('nf',on);setTimeout(fitPanel,0);$('#nfb').textContent='Окно без рамок: '+(on?'вкл':'выкл');S.set('nf',on)}
+function applyHud(on){document.documentElement.classList.toggle('hud',on);$('#hud').classList.toggle('off',!on);$('#hdb').textContent='Время и FPS: '+(on?'вкл':'выкл');S.set('hud',on)}
 $('#nfb').onclick=()=>applyNf(!$('#pn').classList.contains('nf'));
 $('#hdb').onclick=()=>applyHud($('#hud').classList.contains('off'));
 {const hd=document.querySelector('header'),setHb=()=>document.documentElement.style.setProperty('--hb',Math.round(hd.getBoundingClientRect().bottom)+'px');
  setHb();if(window.ResizeObserver)new ResizeObserver(setHb).observe(hd);addEventListener('resize',setHb)}
-// высота окна на телефоне: по содержимому, но не больше выбранного максимума
-function fitPanel(){const pnEl=document.getElementById('pn');if(!pnEl||typeof HZ=='undefined')return;
- if(!(window.matchMedia&&matchMedia('(max-width:800px)').matches)){pnEl.style.removeProperty('--phx');return}
- const lines=ed.value.split('\n').length,nf=pnEl.classList.contains('nf'),cap=Math.round(innerHeight*HZ[hzi]/100),
-  need=Math.ceil(lines*18.85)+logEl.offsetHeight+(nf?112:84)+(parseFloat(getComputedStyle(pnEl).paddingBottom)||0);
- pnEl.style.setProperty('--phx',Math.max(150,Math.min(cap,need))+'px')}
+// размер окна: на телефоне высота (по содержимому или вручную), на компьютере ширина
+const mqM=window.matchMedia?matchMedia('(max-width:800px)'):{matches:false};
+let manH=null,manW=null;
+{const h=S.get('phf',null),w=S.get('pwf',null);if(typeof h=='number'&&h>.1&&h<1)manH=h;if(typeof w=='number'&&w>.15&&w<1)manW=w}
+const minPanelH=()=>{const tc=document.getElementById('t-code'),cs=getComputedStyle(tc),pnEl=document.getElementById('pn');
+ return Math.ceil(parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+56+8+logEl.offsetHeight+(parseFloat(getComputedStyle(pnEl).paddingBottom)||0))};
+const hdrB=()=>document.querySelector('header').getBoundingClientRect().bottom||56;
+function fitPanel(){const pnEl=document.getElementById('pn'),gr=document.getElementById('gr');if(!pnEl||!gr)return;
+ if(mqM.matches){pnEl.style.removeProperty('--pw');
+  const maxH=Math.max(160,Math.round(innerHeight-hdrB()-40));let h;
+  if(manH!=null)h=Math.round(manH*innerHeight);
+  else{const lines=ed.value.split('\n').length,nf=pnEl.classList.contains('nf'),
+   need=Math.ceil(lines*efs*1.45)+logEl.offsetHeight+(nf?104:88)+(parseFloat(getComputedStyle(pnEl).paddingBottom)||0);h=Math.min(Math.round(innerHeight*.65),need)}
+  h=Math.max(Math.min(maxH,minPanelH()),Math.min(maxH,h));pnEl.style.setProperty('--phx',h+'px');
+  gr.setAttribute('aria-orientation','horizontal');gr.setAttribute('aria-valuenow',Math.round(h/innerHeight*100));
+  gr.setAttribute('aria-valuetext',(manH!=null?'вручную, ':'авто, ')+Math.round(h/innerHeight*100)+'% высоты экрана')}
+ else{pnEl.style.removeProperty('--phx');
+  if(manW!=null)pnEl.style.setProperty('--pw',Math.max(260,Math.min(innerWidth-80,Math.round(manW*innerWidth)))+'px');else pnEl.style.removeProperty('--pw');
+  const w=pnEl.getBoundingClientRect().width;gr.setAttribute('aria-orientation','vertical');gr.setAttribute('aria-valuenow',Math.round(w/innerWidth*100));
+  gr.setAttribute('aria-valuetext',Math.round(w/innerWidth*100)+'% ширины экрана')}}
 addEventListener('resize',()=>fitPanel());
+if(mqM.addEventListener)mqM.addEventListener('change',()=>fitPanel());
+// перетаскивание края окна (мышь и касание), двойное касание — автоподбор, стрелки — с клавиатуры
+const gr=$('#gr');let grD=false,grMoved=false,grLast=0;
+function grSet(e){if(mqM.matches)manH=cl(innerHeight-e.clientY,minPanelH(),Math.max(160,innerHeight-hdrB()-40))/innerHeight;else manW=cl(e.clientX,260,innerWidth-80)/innerWidth;fitPanel()}
+function grSave(){S.set(mqM.matches?'phf':'pwf',mqM.matches?manH:manW)}
+function grAuto(){if(mqM.matches){manH=null;S.set('phf',null)}else{manW=null;S.set('pwf',null)}fitPanel();note(mqM.matches?'Высота окна: авто':'Ширина окна: по умолчанию',2500)}
+gr.addEventListener('pointerdown',e=>{e.preventDefault();gr.setPointerCapture(e.pointerId);grD=true;grMoved=false;gr.classList.add('on')});
+gr.addEventListener('pointermove',e=>{if(!grD)return;grMoved=true;grSet(e)});
+function grEnd(){if(!grD)return;grD=false;gr.classList.remove('on');
+ if(grMoved)grSave();else{const t=performance.now();if(t-grLast<400)grAuto();grLast=t}}
+gr.addEventListener('pointerup',grEnd);gr.addEventListener('pointercancel',grEnd);
+gr.addEventListener('keydown',e=>{const m=mqM.matches,st=24,pnr=document.getElementById('pn').getBoundingClientRect();let ok=true;
+ if(e.key=='Enter'){e.preventDefault();grAuto();return}
+ if(m){if(e.key=='ArrowUp')manH=cl(pnr.height+st,minPanelH(),innerHeight-hdrB()-40)/innerHeight;else if(e.key=='ArrowDown')manH=cl(pnr.height-st,minPanelH(),innerHeight)/innerHeight;else ok=false}
+ else{if(e.key=='ArrowRight')manW=cl(pnr.width+st,260,innerWidth-80)/innerWidth;else if(e.key=='ArrowLeft')manW=cl(pnr.width-st,260,innerWidth-80)/innerWidth;else ok=false}
+ if(ok){e.preventDefault();fitPanel();grSave()}});
 // панель: вкладки, скрытие, прозрачность, высота
 const pn=$('#pn'),root=document.documentElement;
-function showPanel(v){pn.classList.toggle('hid',!v);setBtn($('#tg'),[['ic',v?'▾':'▴'],['sh',v?' Скрыть':' Показать'],['ex',' панель']],v?'Скрыть панель':'Показать панель');$('#tg').classList.toggle('p',!v)}
+function showPanel(v){pn.classList.toggle('hid',!v);const t=v?'Скрыть панель':'Показать панель';setBtn($('#tg'),[['ic',v?IC.eyeoff:IC.eye]],t);$('#tg').title=t;$('#tg').classList.toggle('p',!v)}
 $('#tg').onclick=()=>showPanel(pn.classList.contains('hid'));
-function setTr(v){root.style.setProperty('--op',(1-v).toFixed(2));$('#opc').value=v;S.set('tr',v)}
-$('#opc').oninput=e=>setTr(+e.target.value);setTr(Math.min(.5,Math.max(0,+S.get('tr',0.2)||0)));
-const HZ=[40,60,88];let hzi=+S.get('hz',1);
-function setHz(i){hzi=i;fitPanel();root.style.setProperty('--ph',HZ[i]+'dvh');$('#hz').textContent='Высота окна: '+['низкая','средняя','высокая'][i];S.set('hz',i)}
-$('#hz').onclick=()=>setHz((hzi+1)%3);setHz(hzi);
+function setTr(v){root.style.setProperty('--op',(1-v).toFixed(2));$('#opc').value=v;pn.classList.toggle('hi',v>.5);$('#trh').hidden=!(v>.5);document.querySelector('#mm .lt').textContent='Прозрачность '+Math.round(v*100)+'%';S.set('tr',v)}
+$('#opc').oninput=e=>setTr(+e.target.value);setTr(Math.min(.8,Math.max(0,+S.get('tr',0.2)||0)));
+// размер текста: щипок двумя пальцами, Ctrl + колесо, кнопки A− / A+ в меню
+let efs=Math.max(9,Math.min(30,+S.get('efs',13)||13));
+function setFs(v,save){const old=efs;efs=Math.max(9,Math.min(30,Math.round(v*10)/10));root.style.setProperty('--efs',efs+'px');
+ const k=efs/old;ed.scrollTop=ed.scrollTop*k;ed.scrollLeft=ed.scrollLeft*k;hlEl.scrollTop=ed.scrollTop;hlEl.scrollLeft=ed.scrollLeft;
+ $('#fsl').textContent='Размер текста: '+Math.round(efs);fitPanel();if(save)S.set('efs',efs)}
+{const ew=document.querySelector('.ew');let pc=null;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ ew.addEventListener('touchstart',e=>{if(e.touches.length==2){pc={d:dist(e.touches)||1,fs:efs};e.preventDefault()}},{passive:false});
+ ew.addEventListener('touchmove',e=>{if(pc&&e.touches.length==2){e.preventDefault();setFs(pc.fs*dist(e.touches)/pc.d)}},{passive:false});
+ const end=e=>{if(pc&&e.touches.length<2){pc=null;S.set('efs',efs)}};ew.addEventListener('touchend',end);ew.addEventListener('touchcancel',end);
+ ew.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setFs(efs*Math.exp(-e.deltaY*.0015),true)}},{passive:false})}
+$('#fsm').onclick=()=>setFs(efs-1,true);$('#fsp').onclick=()=>setFs(efs+1,true);
+// прокручиваемые таблицы в справке доступны с клавиатуры
+document.querySelectorAll('.tw').forEach((e,i)=>{let h=e.previousElementSibling;while(h&&h.tagName!='H3')h=h.previousElementSibling;e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label',(h?h.textContent:'Таблица '+(i+1))+': таблица, прокручивается по горизонтали')});
+document.querySelectorAll('.sn pre').forEach((e,i)=>{e.tabIndex=0;e.setAttribute('role','region');e.setAttribute('aria-label','Пример кода '+(i+1))});
 // диалоги «Текстуры» и «Рендер»
 document.querySelectorAll('dialog.dlg').forEach(d=>{d.querySelector('.dx').onclick=()=>d.close();d.onclick=e=>{if(e.target==d)d.close()}});
 $('#otx').onclick=()=>$('#dt').showModal();
 $('#orn').onclick=()=>{estimate();$('#dr').showModal()};
+// резервная копия, восстановление и постоянное хранение
+let persisted=false;
+async function ensurePersist(){if(!(navigator.storage&&navigator.storage.persist))return false;
+ try{persisted=await navigator.storage.persisted();if(!persisted)persisted=await navigator.storage.persist()}catch(e){}return !!persisted}
+async function bkStatus(){const t=[];
+ if(navigator.storage&&navigator.storage.persisted){try{t.push((await navigator.storage.persisted())?'Хранилище защищено от автоматической очистки.':'Браузер может очистить данные при нехватке места: делайте копии.')}catch(e){}}
+ if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();t.push('Занято '+fmtB(e.usage||0)+(e.quota?' из '+fmtB(e.quota):'')+'.')}catch(e){}}
+ if(!LS)t.push('Память браузера недоступна: данные живут до закрытия вкладки.');
+ if(dataTooNew)t.push('Данные созданы более новой версией приложения.');
+ t.push('Сохранённых шейдеров: '+mine.length+'.');$('#bkst').textContent=t.join(' ')}
+$('#obk').onclick=async()=>{await bkStatus();$('#db').showModal()};
+function exportAll(){const data={};BK_KEYS.forEach(k=>{const v=S.get(k,undefined);if(v!==undefined)data[k]=v});
+ const doc={app:'shader-lab',schema:SCHEMA,exported:new Date().toISOString(),data};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(doc)],{type:'application/json'}));
+ a.download='shader-lab-backup-'+doc.exported.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ note('Копия сохранена. Шейдеров: '+(Array.isArray(data.shaders)?data.shaders.length:0),4000)}
+const validShader=m=>m&&typeof m.name=='string'&&typeof m.code=='string'&&m.name.length<200&&(m.lang=='glsl'||m.lang=='hlsl');
+async function importAll(file){
+ if(file.size>25*2**20){note('Файл слишком большой для резервной копии',5000);return}
+ let doc;try{doc=JSON.parse(await file.text())}catch(e){note('Это не файл резервной копии: ошибка чтения JSON',5000);return}
+ if(!doc||doc.app!=='shader-lab'||typeof doc.data!=='object'||doc.data===null||Array.isArray(doc.data)){note('Это не резервная копия Shader Lab',5000);return}
+ if(+doc.schema>SCHEMA){note('Копия создана более новой версией приложения',5000);return}
+ const d=doc.data,inc=Array.isArray(d.shaders)?d.shaders.filter(validShader):[],other=Object.keys(d).filter(k=>BK_KEYS.includes(k)&&k!='shaders').length;
+ if(!await ask('В копии шейдеров: '+inc.length+', других записей: '+other+'. Шейдеры добавятся к текущим (с тем же названием и языком заменяются), настройки и черновики заменятся. Продолжить?',null,null,'Восстановить','Отмена'))return;
+ for(const m of inc){const ex=mine.find(x=>x.name==m.name&&x.lang==m.lang);
+  if(ex)ex.code=m.code;else mine.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:m.name,lang:m.lang,code:m.code})}
+ S.set('shaders',mine);BK_KEYS.forEach(k=>{if(k!='shaders'&&d[k]!==undefined)S.set(k,d[k])});
+ ensurePersist();location.reload()}
+$('#bke').onclick=exportAll;$('#bki').onclick=()=>{$('#bkf').value='';$('#bkf').click()};
+$('#bkf').onchange=e=>{const f=e.target.files[0];if(f)importAll(f)};
 // памятка
 const hp=$('#hp');$('#hb').onclick=()=>hp.showModal();$('#hx').onclick=()=>hp.close();
 hp.onclick=e=>{if(e.target==hp)hp.close()};
@@ -1114,9 +1244,9 @@ if(!LS)$('#wn').textContent='⚠ Память браузера недоступ�
  if(L&&drafts[L.lang]!=null){setLang(L.lang);ed.value=drafts[L.lang];if([...$('#lib').options].some(o=>o.value==L.lib))$('#lib').value=L.lib;compile()}
  else loadEx(0)}
 addEventListener('pagehide',saveDraft);document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')saveDraft()});
-applyNf(!!S.get('nf',false));applyHud(S.get('hud',true)!==false);
+showPanel(true);setBtn($('#hb'),[['ic',IC.doc]],'Памятка');applyNf(!!S.get('nf',false));applyHud(S.get('hud',true)!==false);setFs(efs);setTr(Math.min(.8,Math.max(0,+S.get('tr',0.2)||0)));fitPanel();
 $('#fm').checked=!!S.get('frame',false);estimate();applyFrame();qLabel();
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;auto=false;plBtn()}
-if(!S.get('seen',false)){S.set('seen',true);note('Тяните по изображению, чтобы вращать сцену. Щипок — зум.',5000)}
+if(!S.get('seen',false)){S.set('seen',true);note('Тяните по изображению, чтобы вращать сцену. Щипок — зум. Размер окна: потяните полоску на его краю.',6000)}
 requestAnimationFrame(loop);
 </script></body></html>

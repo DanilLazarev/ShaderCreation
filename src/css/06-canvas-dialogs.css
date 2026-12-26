@@ -1,0 +1,14 @@
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:var(--cvbg);touch-action:none;display:block}
+fieldset{border:1px solid var(--bd);border-radius:8px;background:var(--pn);display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu)}label input,label select{width:84px}
+progress{width:100%}
+.tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}button:disabled{opacity:.45;cursor:default}
+dialog{width:min(780px,94vw);max-height:88vh;padding:0;border:1px solid var(--bd);border-radius:12px;background:var(--pn);color:var(--tx)}
+dialog::backdrop{background:var(--scrim)}
+.hd{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--pn);border-bottom:1px solid var(--bd)}
+.bd{padding:4px 16px 16px}.bd h3{margin:18px 0 6px}.bd p{margin:6px 0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}
+td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 4px;border-radius:4px}
+.sn{position:relative;margin:8px 0}.sn pre{margin:0;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;overflow-x:auto;font:12px/1.45 ui-monospace,Consolas,monospace}
+.sn button{position:absolute;top:6px;right:6px;font-size:12px;padding:3px 8px}
+

@@ -1,0 +1,33 @@
+# Необязательная публикация на GitHub Pages с автоматической версией кэша.
+# Запускается вручную (Actions → Deploy to GitHub Pages → Run workflow).
+# Чтобы она работала: Settings → Pages → Source: GitHub Actions.
+name: Deploy to GitHub Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проставить версию кэша
+        run: node scripts/stamp-sw.mjs
+      - name: Собрать файлы сайта
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js icons _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

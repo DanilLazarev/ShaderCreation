@@ -1,0 +1,11 @@
+#gr{position:absolute;z-index:3;left:0;right:0;top:-10px;height:28px;cursor:ns-resize;touch-action:none;display:flex;justify-content:center;align-items:flex-start;padding-top:12px;outline-offset:-3px;-webkit-user-select:none;user-select:none}
+#gr::before{content:'';width:28px;height:3px;border-radius:2px;background:var(--tx);opacity:.22;transition:opacity .15s,width .15s}
+#gr:hover::before,#gr.on::before,#gr:focus-visible::before{opacity:.8}#gr.on::before{width:44px}
+@media(max-width:800px){#pn .tc{padding-top:14px}}
+@media(min-width:801px){#gr{left:auto;top:0;bottom:0;right:-10px;width:28px;height:auto;cursor:ew-resize;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 12px}
+ #gr::before{width:3px;height:28px}#gr.on::before{width:3px;height:44px}#pn .tc{padding-right:16px}}
+.dlg{width:min(520px,94vw)}
+#pn.nf .tc{padding-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#log .li2{display:inline-block;vertical-align:-3px;margin-right:6px}
+@media(max-width:800px){html.hud #pn #log{padding-right:var(--hudw,165px)}}

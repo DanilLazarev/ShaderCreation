@@ -1,0 +1,13 @@
+/* режим «без рамок»: текст поверх шейдера, фон растворяется к краю окна */
+#pn.nf{--fd:to top;border:0;border-radius:0;background:none}
+@media(min-width:801px){#pn.nf{--fd:to right}}
+#pn.nf::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(var(--pnr),calc(2*var(--op) - var(--op)*var(--op)));-webkit-backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));backdrop-filter:blur(calc(10px*var(--bs))) brightness(calc(1 - (1 - var(--bb))*var(--bs)));-webkit-mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(var(--fd),#000 0%,#000 78%,transparent 100%)}
+
+#pn.nf .ew,#pn.nf #log{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+#pn.nf .ew textarea,#pn.nf .ew pre{border-color:transparent}
+#pn.nf select,#pn.nf button:not(.p),#pn.nf input:not([type=range]):not([type=checkbox]){background:rgba(var(--pnr),.2);border-color:transparent}
+#pn.nf #log,#pn.nf fieldset{border-color:transparent}
+@media(forced-colors:active){#pn .ew textarea{color:CanvasText;-webkit-text-fill-color:CanvasText}#pn .ew pre{display:none}}
+textarea{width:100%;height:46vh;min-height:260px;font:13px/1.45 ui-monospace,Consolas,monospace;background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;resize:vertical;tab-size:2;white-space:pre}
+#log{background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font:12px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:22vh;overflow:auto}
+#log.ok{color:var(--ok)}#log.er{color:var(--er)}

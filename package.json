@@ -1,0 +1,25 @@
+{
+  "name": "shader-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shader Lab: редактор GLSL/HLSL шейдеров (PWA). Тесты и сборочные скрипты.",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "stamp": "node scripts/stamp-sw.mjs",
+    "build": "node scripts/build.mjs",
+    "check:build": "node scripts/build.mjs --check",
+    "lint": "node scripts/lint.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.63.0",
+    "adm-zip": "^0.5.16",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "http-server": "^14.1.1",
+    "stylelint": "^16.26.1",
+    "stylelint-config-recommended": "^14.0.1"
+  }
+}
