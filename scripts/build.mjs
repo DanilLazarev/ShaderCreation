@@ -20,7 +20,8 @@ export function concat(dir, ext) {
 export function build() {
   const tpl = readFileSync(join(root, 'src', 'index.html'), 'utf8');
   // Подстановка функцией: в коде встречаются «$&», «$'» и т. п., которые replace понимает как шаблоны.
-  return tpl.replace('@@CSS@@', () => concat('css', '.css')).replace('@@JS@@', () => concat('js', '.js'));
+  const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  return tpl.replace('@@VERSION@@', version).replace('@@CSS@@', () => concat('css', '.css')).replace('@@JS@@', () => concat('js', '.js'));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

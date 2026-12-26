@@ -113,6 +113,11 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 #mm label.op input{flex:1;width:auto;min-width:120px;padding:0}#mm .li{display:none}
 #sm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:9;max-width:92vw;padding:6px 12px;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:8px;pointer-events:none}
 @media(max-width:800px),(pointer:coarse){#mm button,#mm select{min-height:44px}}
+
+#release{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-left:4px}
+#release b{font-variant-numeric:tabular-nums}
+#updateStatus{padding:0 4px 4px;font-size:13px}
+#updateStatus:empty{display:none}
 #gr{position:absolute;z-index:3;left:0;right:0;top:-10px;height:28px;cursor:ns-resize;touch-action:none;display:flex;justify-content:center;align-items:flex-start;padding-top:12px;outline-offset:-3px;-webkit-user-select:none;user-select:none}
 #gr::before{content:'';width:28px;height:3px;border-radius:2px;background:var(--tx);opacity:.22;transition:opacity .15s,width .15s}
 #gr:hover::before,#gr.on::before,#gr:focus-visible::before{opacity:.8}#gr.on::before{width:44px}
@@ -158,6 +163,9 @@ td code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--bg);pa
 <small id="trh" hidden>Выше 50% читаемость кода зависит от шейдера за ним: у букв включается контур.</small>
 <div class="mr" style="align-items:center"><span id="fsl" style="flex:1;font-size:14px">Размер текста: 13</span><button id="fsm" data-keep aria-label="A−, уменьшить текст">A−</button><button id="fsp" data-keep aria-label="A+, увеличить текст">A+</button></div>
 <div class="mg"><button id="qb">Качество превью: авто</button><button id="nfb">Окно без рамок: выкл</button><button id="hdb">Время и FPS: вкл</button><button id="th" title="Тема оформления" aria-label="Тема: авто"><span class="ic">◐</span><span class="tx"> Тема: авто</span></button><button id="ins" hidden>Установить приложение</button></div>
+<div class="mh">Приложение</div>
+<div id="release"><span>Версия <b id="appVersion">1.1.0</b></span><button id="checkUpdate" data-keep>Проверить обновления</button></div>
+<small id="updateStatus" role="status" aria-live="polite"></small>
 </div>
 <small id="sm" role="status" aria-live="polite"></small>
 <div id="upd" role="alert" hidden><span>Доступна новая версия приложения.</span><button id="updb" class="p">Обновить</button><button id="updx" aria-label="Закрыть уведомление">✕</button></div>
@@ -1093,11 +1101,44 @@ let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#ins').hidden=false});
 addEventListener('appinstalled',()=>{dip=null;$('#ins').hidden=true;ensurePersist()});
 $('#ins').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;$('#ins').hidden=true};
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 // уведомление о новой версии: новый service worker взял управление уже открытой страницей
 {const had=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)$('#upd').hidden=false});
  $('#updb').onclick=()=>location.reload();$('#updx').onclick=()=>{$('#upd').hidden=true}}
+
+// Проверяем документ с сервера без подстановки офлайн-копии.
+{
+ const check=$('#checkUpdate'),status=$('#updateStatus');
+ function report(text){
+   status.textContent=text;
+   if(!$('#mm').hidden)status.scrollIntoView({block:'nearest'});
+ }
+ check.onclick=async()=>{
+   if(!/^https?:$/.test(location.protocol)){report('Для проверки откройте приложение на сайте.');return}
+   check.disabled=true;
+   report('Проверяем обновления…');
+   const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),12000);
+   try{
+     if(!navigator.onLine){report('Нет подключения к интернету.');return}
+     const response=await fetch('index.html',{cache:'no-store',signal:abort.signal});
+     if(!response.ok)throw Error();
+     const match=(await response.text()).match(/id="appVersion">(\d+\.\d+\.\d+)</);
+     if(!match)throw Error();
+     const current=$('#appVersion').textContent.split('.').map(Number);
+     const delta=match[1].split('.').map((v,i)=>Number(v)-current[i]).find(n=>n!==0);
+     if(delta<0){report('На сервере более старая версия. Повторите позже.');return}
+     if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(reg=>reg?.update()).catch(()=>{});
+     if(delta>0){
+       report('Доступна версия '+match[1]+'.');
+       $('#upd span').textContent='Доступна версия '+match[1]+'.';
+       $('#upd').hidden=false;
+     }else report('Установлена последняя версия.');
+   }catch{
+     report(navigator.onLine?'Не удалось проверить обновления. Повторите позже.':'Нет подключения к интернету.');
+   }finally{clearTimeout(timer);check.disabled=false}
+ };
+}
 // строка состояния: клик/Enter разворачивает полный текст
 logEl.onclick=()=>{logEl.classList.toggle('open');fitPanel()};
 logEl.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();logEl.classList.toggle('open')}};

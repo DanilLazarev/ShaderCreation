@@ -12,3 +12,8 @@
 #mm label.op input{flex:1;width:auto;min-width:120px;padding:0}#mm .li{display:none}
 #sm{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 56px);z-index:9;max-width:92vw;padding:6px 12px;color:var(--tx);background:var(--pn);border:1px solid var(--bd);border-radius:8px;pointer-events:none}
 @media(max-width:800px),(pointer:coarse){#mm button,#mm select{min-height:44px}}
+
+#release{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-left:4px}
+#release b{font-variant-numeric:tabular-nums}
+#updateStatus{padding:0 4px 4px;font-size:13px}
+#updateStatus:empty{display:none}
